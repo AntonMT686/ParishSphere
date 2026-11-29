@@ -153,3 +153,33 @@ def statement_xlsx(tenant: TenantDescriptor, snap: dict[str, Any]) -> bytes:
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
+
+
+def transaction_receipt_pdf(db: Any, tenant: TenantDescriptor, t: Any, generated_by: str | None) -> bytes:
+    """Receipt for an approved income entry (staff screens and the member portal)."""
+    from app.modules.finance import service as svc
+    from app.modules.finance.models import FinCategory
+    from app.modules.org_units.models import OrgUnit
+    from app.modules.people.models import Family
+
+    cat = db.get(FinCategory, t.category_id) if t.category_id else None
+    unit = db.get(OrgUnit, t.org_unit_id) if t.org_unit_id else None
+    fam = db.get(Family, t.family_id) if t.family_id else None
+    return receipt_pdf(
+        tenant,
+        {
+            "code": t.code,
+            "date": t.txn_date.strftime("%d %b %Y"),
+            "payer": t.payer_payee,
+            "family": f"{fam.family_name}, {fam.code}" if fam else None,
+            "category": cat.name if cat else "",
+            "org_unit": unit.name if unit else None,
+            "description": t.description,
+            "method": t.payment_method.replace("_", " ").title(),
+            "reference": t.reference_no,
+            "amount": str(t.amount),
+            "approved_on": t.approved_at.strftime("%d %b %Y") if t.approved_at else "",
+            "approved_by": svc.user_name(db, t.approved_by),
+            "generated_by": generated_by,
+        },
+    )

@@ -32,6 +32,7 @@ DEMO_USERS: tuple[tuple[str, str], ...] = (
     ("jerome", "Youth Society President – reviews the society's activities and minutes"),
     ("kevin", "Youth Society Secretary – society activities and meetings"),
     ("thomas", "Parishioner – own family, donations, notices"),
+    ("FAM000002", "Member portal – the Fernando family's shared login (portal only)"),
 )
 
 ANBIYAMS = (
@@ -546,6 +547,25 @@ def _build(
     log(
         f"left waiting for the demo: roof repair (₹62,000), {months[-1]} statement, carol rounds, a notice, youth minutes"
     )
+
+    # ------------------------------------------------------------------ member portal
+    # The Fernando family (Thomas) gets a portal login with the demo password, and has asked the
+    # parish office to correct its phone number (waiting with the Parish Secretary).
+    fernando = next(f for f in families if f["family_name"] == "Fernando")
+    api.post("mary", f"/families/{fernando['id']}/portal-account")
+    from app.core.security import hash_password
+
+    with tenant_session_scope(tenant) as s:
+        fam_user = s.scalar(select(User).where(User.username == fernando["code"].lower()))
+        if fam_user:
+            fam_user.password_hash = hash_password(password)
+            fam_user.must_change_password = False
+    family_login = fernando["code"].lower()
+    api.call("POST", family_login, "/portal/requests", {
+        "kind": "UPDATE_FAMILY", "changes": {"phone": "+91 98401 77777"},
+        "note": "We changed our mobile number last month.",
+    })  # fmt: skip
+    log(f"member portal: family {fernando['code']} can sign in (one correction request waiting)")
 
 
 def _admin_password_check(api: Api, admin: str) -> None:

@@ -38,6 +38,7 @@ PERMISSION_CATALOG: dict[str, dict[str, str]] = {
         "delete": "Archive families",
         "transfer": "Transfer, merge and split families",
         "export": "Export family registers",
+        "manage_portal": "Give families member-portal logins and reset their passwords",
     },
     "member": {
         "view": "View members",
@@ -197,6 +198,7 @@ SYSTEM_ROLES: tuple[RoleDef, ...] = (
             "family.create",
             "family.update",
             "family.export",
+            "family.manage_portal",
             "member.view",
             "member.create",
             "member.update",

@@ -33,6 +33,8 @@ from app.modules.parish.router import parish_router, priests_router
 from app.modules.people.router import families as families_router
 from app.modules.people.router import members as members_router
 from app.modules.people.router import memberships as memberships_router
+from app.modules.portal.router import router as portal_router
+from app.modules.portal.router import staff_router as portal_staff_router
 from app.modules.rbac.router import router as roles_router
 from app.modules.reports.router import router as reports_router
 from app.modules.search.router import router as search_router
@@ -144,6 +146,8 @@ def create_app() -> FastAPI:
     app.include_router(public_notices_router, prefix=API_PREFIX)
     app.include_router(dashboard_router, prefix=API_PREFIX)
     app.include_router(search_router, prefix=API_PREFIX)
+    app.include_router(portal_router, prefix=API_PREFIX)
+    app.include_router(portal_staff_router, prefix=API_PREFIX)
     app.include_router(reports_router, prefix=API_PREFIX)
     for r in (activities_router, meetings_router, actions_router, calendar_router):
         app.include_router(r, prefix=API_PREFIX)

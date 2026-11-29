@@ -524,8 +524,9 @@ def act(
             _start_stage(db, tenant, inst, task.stage_index + 1, now)
     elif action == "REJECT":
         task.status = "REJECTED"
-        _finish(db, tenant, inst, "REJECTED", now, comment)
+        inst.status = "REJECTED"  # logged first, so handlers can read the reviewer's comment
         _log(db, inst, "REJECT", actor_id, task=task, comment=comment, prev=prev, on_behalf_of=on_behalf)
+        _finish(db, tenant, inst, "REJECTED", now, comment)
     else:  # RETURN
         task.status = "RETURNED"
         inst.status = "REWORK"

@@ -97,6 +97,22 @@ DEFAULTS: tuple[dict[str, Any], ...] = (
         "stages": [PARISH_PRIEST],
     },
     {
+        "code": "PORTAL_REQUEST_DEFAULT",
+        "entity_type": "PORTAL_REQUEST",
+        "name": "Portal correction request",
+        "description": "Parish Secretary checks a family's correction; approving it updates the records.",
+        "stages": [
+            stage(
+                "parish_secretary",
+                "Parish Secretary",
+                [role("PARISH_SECRETARY")],
+                kind="APPROVE",
+                sla_hours=120,
+                escalate_to=[role("PARISH_PRIEST")],
+            ),
+        ],  # fmt: skip
+    },
+    {
         "code": "NOTICE_DEFAULT",
         "entity_type": "NOTICE",
         "name": "Notice approval",

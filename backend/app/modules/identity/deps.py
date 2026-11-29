@@ -11,7 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.context import set_user_id
-from app.core.errors import AppError, NotAuthenticated
+from app.core.errors import AppError, NotAuthenticated, PermissionDenied
 from app.core.security import decode_access_token
 from app.db.tenant import TenantDescriptor
 from app.modules.identity.models import User, UserSession
@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     from app.modules.rbac.service import EffectivePermissions
 
 bearer = HTTPBearer(auto_error=False)
+
+# Family (and future individual member) portal accounts may only call these API areas.
+PORTAL_PATHS = ("/api/v1/portal/", "/api/v1/auth/", "/api/v1/notifications", "/api/v1/files/")
 
 
 class TenantMismatch(AppError):
@@ -72,6 +75,8 @@ def get_auth_context(
     user = sess.user
     if user.public_id != claims["sub"] or not user.is_active or user.is_deleted:
         raise NotAuthenticated()
+    if user.account_type != "STAFF" and not request.url.path.startswith(PORTAL_PATHS):
+        raise PermissionDenied("This account can only use the member portal", code="PORTAL_ONLY")
     touch_session(sess)
     set_user_id(user.public_id)
     request.state.user = user

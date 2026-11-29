@@ -37,6 +37,7 @@ DEFAULT_SEQUENCES: dict[str, tuple[str, int, str, bool]] = {
     "ACTION_ITEM": ("AI", 5, YEARLY, True),
     "TRANSACTION": ("TXN", 6, YEARLY, True),
     "NOTICE": ("NTC", 4, YEARLY, True),
+    "PORTAL_REQUEST": ("REQ", 4, YEARLY, True),
 }
 
 

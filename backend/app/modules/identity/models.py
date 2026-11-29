@@ -20,6 +20,12 @@ class User(StandardMixin, TenantBase):
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     # The parish member record of this person, when known.
     member_id: Mapped[int | None] = mapped_column(ForeignKey("members.id"), index=True)
+    # STAFF: parish administration. FAMILY: the shared member-portal login of one family (username =
+    # family code). MEMBER (future): an individual's own portal login, using ``member_id``.
+    account_type: Mapped[str] = mapped_column(
+        String(10), nullable=False, default="STAFF", server_default="STAFF", index=True
+    )
+    family_id: Mapped[int | None] = mapped_column(ForeignKey("families.id"), unique=True)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     must_change_password: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     preferred_language: Mapped[str] = mapped_column(String(5), nullable=False, default="en")

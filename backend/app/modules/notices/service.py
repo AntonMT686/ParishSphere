@@ -90,6 +90,11 @@ def user_unit_ids(db: Session, user_id: int) -> set[int]:
             )
         )
     )
+    family_id = db.scalar(select(User.family_id).where(User.id == user_id))
+    if family_id:  # member-portal account: the family's Anbiyam and its members' organisations
+        from app.modules.portal.service import family_unit_ids
+
+        units |= family_unit_ids(db, family_id)
     return {u for u in units if u is not None}
 
 
@@ -113,8 +118,36 @@ def audience_users(db: Session, n: Notice) -> set[int]:
             )
         }
         out |= {b.user_id for b in db.scalars(current_bearers_stmt(unit_id)) if b.user_id}
+    out |= _family_accounts_in(db, set(n.audience.get("org_units") or []))
     active = set(db.scalars(select(User.id).where(User.id.in_(out), User.is_active.is_(True))))
     return active
+
+
+def _family_accounts_in(db: Session, unit_ids: set[int]) -> set[int]:
+    """Portal logins of families that belong to any of ``unit_ids`` (Anbiyam or a member's organisation)."""
+    if not unit_ids:
+        return set()
+    from app.modules.people.models import Family, Member, OrgUnitMembership
+
+    fams = set(db.scalars(select(Family.id).where(Family.anbiyam_id.in_(unit_ids))))
+    fams |= set(
+        db.scalars(
+            select(OrgUnitMembership.family_id).where(
+                OrgUnitMembership.org_unit_id.in_(unit_ids), OrgUnitMembership.left_on.is_(None)
+            )
+        )
+    )
+    fams |= set(
+        db.scalars(
+            select(Member.family_id)
+            .join(OrgUnitMembership, OrgUnitMembership.member_id == Member.id)
+            .where(OrgUnitMembership.org_unit_id.in_(unit_ids), OrgUnitMembership.left_on.is_(None))
+        )
+    )
+    fams.discard(None)  # type: ignore[arg-type]
+    if not fams:
+        return set()
+    return set(db.scalars(select(User.id).where(User.family_id.in_(fams), User.is_active.is_(True))))
 
 
 # ============================================================================ workflow

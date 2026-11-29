@@ -14,6 +14,7 @@ export function makeMe(overrides: Partial<Me> = {}): Me {
     preferred_language: 'en',
     must_change_password: false,
     last_login_at: null,
+    account_type: 'STAFF',
     roles: ['PARISH_ADMIN'],
     permissions: ['user.view', 'user.create', 'user.update', 'user.assign_role', 'role.view', 'role.manage', 'audit.view', 'audit.export'],
     ...overrides,

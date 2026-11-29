@@ -22,6 +22,8 @@ import app.modules.org_units.service  # seeder + RBAC org-unit resolver
 import app.modules.parish.models
 import app.modules.parish.service  # profile seeder
 import app.modules.people.models
+import app.modules.portal.models
+import app.modules.portal.service  # workflow handler + seeded review workflow
 import app.modules.rbac.models
 import app.modules.rbac.service  # RBAC seeder
 import app.modules.workflow.models

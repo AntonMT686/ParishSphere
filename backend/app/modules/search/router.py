@@ -289,6 +289,7 @@ def search(db: Session, auth: Auth, q: str, limit: int, only: str | None) -> lis
     if want("users") and perms.scope("user.view").parish_wide:
         stmt = select(User).where(
             User.is_deleted.is_(False),
+            User.account_type == "STAFF",
             or_(User.full_name.ilike(like), User.username.ilike(like), User.email.ilike(like)),
         )
         total, rows = _run(db, stmt, User.username, term, limit)

@@ -17,7 +17,7 @@ from app.common.storage import content_disposition, get_storage
 from app.core.errors import Conflict, NotFound, PermissionDenied, ValidationFailed
 from app.modules.attachments.service import AttachmentOut, add_attachment, list_attachments, remove_attachment
 from app.modules.finance import service as svc
-from app.modules.finance.documents import receipt_pdf
+from app.modules.finance.documents import transaction_receipt_pdf
 from app.modules.finance.models import FinAccount, FinCategory, FinPeriod, FinStatement, FinTransaction
 from app.modules.finance.schemas import (
     AccountIn,
@@ -569,26 +569,7 @@ def transaction_receipt(txn_id: str, auth: Auth, db: TenantSession) -> Response:
     t = _visible(db, auth, txn_id)
     if t.kind != "INCOME" or t.status != "APPROVED" or t.amount <= 0:
         raise Conflict("Receipts are issued for approved income", code="NO_RECEIPT")
-    cat, unit = db.get(FinCategory, t.category_id), db.get(OrgUnit, t.org_unit_id) if t.org_unit_id else None
-    fam = db.get(Family, t.family_id) if t.family_id else None
-    pdf = receipt_pdf(
-        auth.tenant,
-        {
-            "code": t.code,
-            "date": t.txn_date.strftime("%d %b %Y"),
-            "payer": t.payer_payee,
-            "family": f"{fam.family_name}, {fam.code}" if fam else None,
-            "category": cat.name if cat else "",
-            "org_unit": unit.name if unit else None,
-            "description": t.description,
-            "method": t.payment_method.replace("_", " ").title(),
-            "reference": t.reference_no,
-            "amount": str(t.amount),
-            "approved_on": t.approved_at.strftime("%d %b %Y") if t.approved_at else "",
-            "approved_by": svc.user_name(db, t.approved_by),
-            "generated_by": auth.user.full_name,
-        },
-    )
+    pdf = transaction_receipt_pdf(db, auth.tenant, t, auth.user.full_name)
     return Response(
         content=pdf,
         media_type="application/pdf",

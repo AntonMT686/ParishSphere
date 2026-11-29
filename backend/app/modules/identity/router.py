@@ -78,6 +78,8 @@ def _verify_csrf(request: Request) -> None:
 def _me(db: Session, user: User, eff: EffectivePermissions | None = None) -> MeOut:
     eff = eff or effective_permissions(db, user)
     out = MeOut.model_validate(user)
+    if user.account_type != "STAFF":  # portal accounts carry no staff permissions to the client
+        return out
     out.roles = sorted(eff.role_codes)
     out.permissions = sorted(eff.all_codes)
     return out

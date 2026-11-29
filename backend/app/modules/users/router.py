@@ -207,6 +207,7 @@ def lookup_users(
         .where(
             User.is_deleted.is_(False),
             User.is_active.is_(True),
+            User.account_type == "STAFF",
             or_(User.username.ilike(like), User.full_name.ilike(like)),
         )
         .order_by(User.full_name)
@@ -225,7 +226,7 @@ def list_users(
     is_active: bool | None = None,
     role: Annotated[str | None, Query(max_length=50, description="Role code")] = None,
 ) -> Page[UserOut]:
-    stmt = select(User).where(User.is_deleted.is_(False))
+    stmt = select(User).where(User.is_deleted.is_(False), User.account_type == "STAFF")  # families: portal
     if q:
         like = f"%{q.strip()}%"
         stmt = stmt.where(or_(User.username.ilike(like), User.full_name.ilike(like), User.email.ilike(like)))

@@ -51,6 +51,7 @@ Scope: **PARISH** = parish-wide only; **ORG_UNIT** = assigned for one organisati
 | `family.delete` — Archive families |  | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |
 | `family.transfer` — Transfer, merge and split families |  | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |
 | `family.export` — Export family registers | ✓ | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |
+| `family.manage_portal` — Give families member-portal logins and reset their passwords | ✓ | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |
 | `member.view` — View members | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  |  |
 | `member.view_sensitive` — View sensitive member details (DOB, contacts, sacraments) |  | ✓ |  | ✓ |  |  |  |  |  |  |  |  |  |  |  |
 | `member.create` — Add members | ✓ | ✓ |  | ✓ |  |  |  |  | ✓ |  |  |  |  |  |  |

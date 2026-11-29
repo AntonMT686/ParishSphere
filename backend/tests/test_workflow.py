@@ -593,8 +593,10 @@ def test_seeded_activity_workflow_end_to_end(master_db: None) -> None:
     t = _provision("WFS", "St. Anthony's Church")
     with tenant_session_scope(t) as s:
         codes = set(s.scalars(select(WorkflowDefinition.code)))
-    assert codes == {"ACTIVITY_DEFAULT", "MINUTES_DEFAULT", "FIN_TXN_DEFAULT", "FIN_TXN_LARGE",
-                     "FIN_PERIOD_DEFAULT", "NOTICE_DEFAULT", "NOTICE_EMERGENCY"}  # fmt: skip
+    assert codes == {
+        "ACTIVITY_DEFAULT", "MINUTES_DEFAULT", "FIN_TXN_DEFAULT", "FIN_TXN_LARGE", "FIN_PERIOD_DEFAULT",
+        "NOTICE_DEFAULT", "NOTICE_EMERGENCY", "PORTAL_REQUEST_DEFAULT",
+    }  # fmt: skip
     society = make_org_unit(t, "SOCIETY", "Youth Society")
     secretary_of_society = make_user(t)
     president = make_user(t)

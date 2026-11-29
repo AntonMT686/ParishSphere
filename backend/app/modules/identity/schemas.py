@@ -23,6 +23,8 @@ class MeOut(BaseModel):
     preferred_language: str
     must_change_password: bool
     last_login_at: datetime | None
+    # STAFF (administration) or FAMILY (member-portal login; staff screens are closed to it).
+    account_type: str = "STAFF"
     # Filled by RBAC (T4).
     roles: list[str] = []
     permissions: list[str] = []

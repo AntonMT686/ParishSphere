@@ -36,6 +36,7 @@ ENTITY_TYPES: dict[str, EntityType] = {
         EntityType("FIN_TRANSACTION", "Financial transaction", "finance", has_amount=True, has_category=True),
         EntityType("FIN_PERIOD", "Monthly statement", "finance_period"),
         EntityType("NOTICE", "Notice", "notice", has_category=True),
+        EntityType("PORTAL_REQUEST", "Portal correction request", "family", has_category=True),
     )
 }
 

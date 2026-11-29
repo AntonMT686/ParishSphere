@@ -2414,6 +2414,233 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/portal/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Home */
+        get: operations["home_api_v1_portal_home_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal/family": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Family */
+        get: operations["family_api_v1_portal_family_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal/notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Portal Notices */
+        get: operations["portal_notices_api_v1_portal_notices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal/notices/{notice_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Portal Notice */
+        get: operations["portal_notice_api_v1_portal_notices__notice_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal/donations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Donations */
+        get: operations["donations_api_v1_portal_donations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal/donations/{txn_id}/receipt.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Donation Receipt */
+        get: operations["donation_receipt_api_v1_portal_donations__txn_id__receipt_pdf_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Requests */
+        get: operations["my_requests_api_v1_portal_requests_get"];
+        put?: never;
+        /** Create Request */
+        post: operations["create_request_api_v1_portal_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal/requests/{request_id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw */
+        post: operations["withdraw_api_v1_portal_requests__request_id__withdraw_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/families/{family_id}/portal-account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Account */
+        get: operations["account_api_v1_families__family_id__portal_account_get"];
+        put?: never;
+        /**
+         * Issue Account
+         * @description Create the family's portal login, or reset its password. The temporary password is shown only once.
+         */
+        post: operations["issue_account_api_v1_families__family_id__portal_account_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/families/{family_id}/portal-account/disable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Disable Account */
+        post: operations["disable_account_api_v1_families__family_id__portal_account_disable_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Requests */
+        get: operations["list_requests_api_v1_portal_requests_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal-requests/{request_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Request */
+        get: operations["get_request_api_v1_portal_requests__request_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Settings */
+        get: operations["read_settings_api_v1_portal_settings_get"];
+        /** Write Settings */
+        put: operations["write_settings_api_v1_portal_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/reports": {
         parameters: {
             query?: never;
@@ -4682,6 +4909,11 @@ export interface components {
             /** Last Login At */
             last_login_at: string | null;
             /**
+             * Account Type
+             * @default STAFF
+             */
+            account_type: string;
+            /**
              * Roles
              * @default []
              */
@@ -5456,6 +5688,19 @@ export interface components {
             /** Pages */
             pages: number;
         };
+        /** Page[PortalRequestOut] */
+        Page_PortalRequestOut_: {
+            /** Items */
+            items: components["schemas"]["PortalRequestOut"][];
+            /** Page */
+            page: number;
+            /** Size */
+            size: number;
+            /** Total */
+            total: number;
+            /** Pages */
+            pages: number;
+        };
         /** Page[PriestOut] */
         Page_PriestOut_: {
             /** Items */
@@ -5778,6 +6023,386 @@ export interface components {
             topic: string;
             /** Discussion */
             discussion?: string | null;
+        };
+        /** PortalAccountIssued */
+        PortalAccountIssued: {
+            /** Exists */
+            exists: boolean;
+            /** Username */
+            username: string;
+            /**
+             * Is Active
+             * @default false
+             */
+            is_active: boolean;
+            /**
+             * Must Change Password
+             * @default false
+             */
+            must_change_password: boolean;
+            /** Last Login At */
+            last_login_at?: string | null;
+            /** Created At */
+            created_at?: string | null;
+            /** Temporary Password */
+            temporary_password: string;
+        };
+        /** PortalAccountOut */
+        PortalAccountOut: {
+            /** Exists */
+            exists: boolean;
+            /** Username */
+            username: string;
+            /**
+             * Is Active
+             * @default false
+             */
+            is_active: boolean;
+            /**
+             * Must Change Password
+             * @default false
+             */
+            must_change_password: boolean;
+            /** Last Login At */
+            last_login_at?: string | null;
+            /** Created At */
+            created_at?: string | null;
+        };
+        /** PortalAnbiyamOut */
+        PortalAnbiyamOut: {
+            /** Name */
+            name: string;
+            /** Meeting Place */
+            meeting_place: string | null;
+            /** Meeting Schedule */
+            meeting_schedule: string | null;
+            /** Leaders */
+            leaders: components["schemas"]["PortalLeader"][];
+        };
+        /** PortalChangeRow */
+        PortalChangeRow: {
+            /** Field */
+            field: string;
+            /** Old */
+            old?: unknown;
+            /** New */
+            new?: unknown;
+        };
+        /** PortalContact */
+        PortalContact: {
+            /** Parish */
+            parish: string;
+            /** Address */
+            address: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Email */
+            email: string | null;
+            /** Website */
+            website: string | null;
+            /** Clergy */
+            clergy: components["schemas"]["PortalLeader"][];
+        };
+        /** PortalDonationOut */
+        PortalDonationOut: {
+            /** Id */
+            id: string;
+            /** Code */
+            code: string;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Category */
+            category: string | null;
+            /** Description */
+            description: string;
+            /** Amount */
+            amount: string;
+            /** Method */
+            method: string;
+        };
+        /** PortalDonationsOut */
+        PortalDonationsOut: {
+            /** Fy Label */
+            fy_label: string;
+            /** Total Fy */
+            total_fy: string;
+            /** Total All */
+            total_all: string;
+            /** Items */
+            items: components["schemas"]["PortalDonationOut"][];
+        };
+        /** PortalEventOut */
+        PortalEventOut: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Organisation */
+            organisation: string | null;
+        };
+        /** PortalFamily */
+        PortalFamily: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Name Local */
+            name_local: string | null;
+            /** Address Line1 */
+            address_line1: string | null;
+            /** Address Line2 */
+            address_line2: string | null;
+            /** City */
+            city: string | null;
+            /** State */
+            state: string | null;
+            /** Postal Code */
+            postal_code: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Email */
+            email: string | null;
+            /**
+             * Registered On
+             * Format: date
+             */
+            registered_on: string;
+            anbiyam: components["schemas"]["PortalAnbiyamOut"] | null;
+            /** Members */
+            members: components["schemas"]["PortalMember"][];
+            /** Memberships */
+            memberships: components["schemas"]["PortalMembershipOut"][];
+        };
+        /** PortalFeatures */
+        PortalFeatures: {
+            /** Show Donations */
+            show_donations: boolean;
+            /** Allow Requests */
+            allow_requests: boolean;
+            /** Show Member Dob */
+            show_member_dob: boolean;
+        };
+        /** PortalHomeOut */
+        PortalHomeOut: {
+            family: components["schemas"]["PortalRef"];
+            /** Family Code */
+            family_code: string;
+            /** Anbiyam */
+            anbiyam: string | null;
+            /** Welcome */
+            welcome: string | null;
+            /** Welcome Local */
+            welcome_local: string | null;
+            /** Notices */
+            notices: components["schemas"]["PortalNotice"][];
+            /** Events */
+            events: components["schemas"]["PortalEventOut"][];
+            contact: components["schemas"]["PortalContact"];
+            /** Open Requests */
+            open_requests: number;
+            features: components["schemas"]["PortalFeatures"];
+        };
+        /** PortalLeader */
+        PortalLeader: {
+            /** Position */
+            position: string;
+            /** Name */
+            name: string;
+        };
+        /** PortalMember */
+        PortalMember: {
+            /** Id */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Name Local */
+            name_local: string | null;
+            /** Gender */
+            gender: string;
+            /** Relationship */
+            relationship: string;
+            /** Is Head */
+            is_head: boolean;
+            /** Age */
+            age: number | null;
+            /** Date Of Birth */
+            date_of_birth?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Occupation */
+            occupation?: string | null;
+            /** Education */
+            education?: string | null;
+            /** Marital Status */
+            marital_status?: string | null;
+            sacraments?: components["schemas"]["PortalSacraments"] | null;
+        };
+        /** PortalMembershipOut */
+        PortalMembershipOut: {
+            /** Organisation */
+            organisation: string;
+            /** Type */
+            type: string;
+            /** Who */
+            who: string;
+            /**
+             * Joined On
+             * Format: date
+             */
+            joined_on: string;
+        };
+        /** PortalNotice */
+        PortalNotice: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Title Local */
+            title_local: string | null;
+            /** Body */
+            body: string;
+            /** Body Local */
+            body_local: string | null;
+            /** Category */
+            category: string;
+            /** Is Important */
+            is_important: boolean;
+            /** Publish At */
+            publish_at: string | null;
+            /**
+             * Attachments
+             * @default []
+             */
+            attachments: components["schemas"]["AttachmentOut"][];
+        };
+        /** PortalRef */
+        PortalRef: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** PortalRequestIn */
+        PortalRequestIn: {
+            /** Kind */
+            kind: string;
+            /** Member Id */
+            member_id?: string | null;
+            /** Changes */
+            changes?: {
+                [key: string]: unknown;
+            };
+            /** Note */
+            note?: string | null;
+        };
+        /** PortalRequestOut */
+        PortalRequestOut: {
+            /** Id */
+            id: string;
+            /** Code */
+            code: string;
+            /** Kind */
+            kind: string;
+            /** Subject */
+            subject: string;
+            member: components["schemas"]["PortalRef"] | null;
+            family: components["schemas"]["PortalRef"];
+            /** Family Code */
+            family_code: string;
+            /** Changes */
+            changes: components["schemas"]["PortalChangeRow"][];
+            /** Note */
+            note: string | null;
+            /** Status */
+            status: string;
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+            /** Decided At */
+            decided_at: string | null;
+            /** Decision Note */
+            decision_note: string | null;
+            /** Approval Id */
+            approval_id?: string | null;
+        };
+        /** PortalSacraments */
+        PortalSacraments: {
+            /** Baptism Date */
+            baptism_date?: string | null;
+            /** Baptism Place */
+            baptism_place?: string | null;
+            /** Communion Date */
+            communion_date?: string | null;
+            /** Communion Place */
+            communion_place?: string | null;
+            /** Confirmation Date */
+            confirmation_date?: string | null;
+            /** Confirmation Place */
+            confirmation_place?: string | null;
+            /** Marriage Date */
+            marriage_date?: string | null;
+            /** Marriage Place */
+            marriage_place?: string | null;
+        };
+        /**
+         * PortalSettings
+         * @description What families see and may do in the portal. Confidential data is off unless the parish opts in.
+         */
+        PortalSettings: {
+            /**
+             * Enabled
+             * @description Families can sign in to the portal
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Show Member Dob
+             * @description Dates of birth of the family's members
+             * @default true
+             */
+            show_member_dob: boolean;
+            /**
+             * Show Member Contacts
+             * @description Members' phone numbers and email addresses
+             * @default true
+             */
+            show_member_contacts: boolean;
+            /**
+             * Show Sacraments
+             * @description Sacrament dates and places (baptism, communion…)
+             * @default false
+             */
+            show_sacraments: boolean;
+            /**
+             * Show Donations
+             * @description The family's donation history and receipts
+             * @default true
+             */
+            show_donations: boolean;
+            /**
+             * Allow Requests
+             * @description Families may request corrections to their records
+             * @default true
+             */
+            allow_requests: boolean;
+            /** Welcome Message */
+            welcome_message?: string | null;
+            /** Welcome Message Local */
+            welcome_message_local?: string | null;
         };
         /** PositionIn */
         PositionIn: {
@@ -12675,6 +13300,455 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SearchOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    home_api_v1_portal_home_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalHomeOut"];
+                };
+            };
+        };
+    };
+    family_api_v1_portal_family_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalFamily"];
+                };
+            };
+        };
+    };
+    portal_notices_api_v1_portal_notices_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalNotice"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    portal_notice_api_v1_portal_notices__notice_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                notice_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalNotice"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    donations_api_v1_portal_donations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalDonationsOut"];
+                };
+            };
+        };
+    };
+    donation_receipt_api_v1_portal_donations__txn_id__receipt_pdf_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                txn_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_requests_api_v1_portal_requests_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalRequestOut"][];
+                };
+            };
+        };
+    };
+    create_request_api_v1_portal_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortalRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_api_v1_portal_requests__request_id__withdraw_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    account_api_v1_families__family_id__portal_account_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                family_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalAccountOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    issue_account_api_v1_families__family_id__portal_account_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                family_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalAccountIssued"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    disable_account_api_v1_families__family_id__portal_account_disable_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                family_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalAccountOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_requests_api_v1_portal_requests_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                page?: number;
+                size?: number;
+                /** @description e.g. `name,-created_at` */
+                sort?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_PortalRequestOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_request_api_v1_portal_requests__request_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_settings_api_v1_portal_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalSettings"];
+                };
+            };
+        };
+    };
+    write_settings_api_v1_portal_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortalSettings"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalSettings"];
                 };
             };
             /** @description Validation Error */

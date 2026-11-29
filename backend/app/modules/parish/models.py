@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+from typing import Any
 
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, SmallInteger, String, Text
+from sqlalchemy import JSON, Date, DateTime, ForeignKey, Integer, SmallInteger, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import BigIntPK, IdMixin, PublicIdMixin, StandardMixin, TenantBase, utcnow
@@ -41,6 +42,8 @@ class ParishProfile(TenantBase):
     currency: Mapped[str] = mapped_column(String(3), nullable=False, default="INR")
     timezone: Mapped[str] = mapped_column(String(64), nullable=False, default="Asia/Kolkata")
     fy_start_month: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=4)
+    # Member-portal options (what families see and may do); defaults in app.modules.portal.settings.
+    portal_settings: Mapped[dict[str, Any] | None] = mapped_column(JSON, default=dict)
     updated_at: Mapped[datetime] = mapped_column(DateTime(), nullable=False, default=utcnow, onupdate=utcnow)
     updated_by: Mapped[int | None] = mapped_column(BigIntPK)
 
