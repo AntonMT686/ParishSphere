@@ -71,9 +71,10 @@ function PortalShell() {
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', pb: desktop ? 4 : 10 }}>
-      <AppBar position="sticky" elevation={0} sx={{ bgcolor: 'primary.main', color: 'primary.contrastText' }}>
-        <Toolbar sx={{ gap: 1.5 }}>
-          <Avatar src={branding?.logo_url ?? undefined} alt="" sx={{ bgcolor: alpha('#fff', 0.18), color: 'inherit', width: 36, height: 36 }}>
+      <AppBar position="sticky" elevation={0}
+        sx={{ color: '#fff', background: `radial-gradient(900px 300px at 100% 0%, ${alpha(theme.palette.secondary.main, 0.22)} 0%, transparent 60%), linear-gradient(120deg, #121A3D 0%, ${theme.palette.primary.dark} 60%, ${theme.palette.primary.main} 100%)`, boxShadow: theme.shadows[2] }}>
+        <Toolbar sx={{ gap: 1.5, minHeight: { xs: 60, sm: 68 } }}>
+          <Avatar src={branding?.logo_url ?? undefined} alt="" variant="rounded" sx={{ bgcolor: alpha('#fff', 0.12), border: `1px solid ${alpha('#fff', 0.18)}`, color: 'inherit', width: 38, height: 38, borderRadius: '10px' }}>
             <ChurchIcon fontSize="small" />
           </Avatar>
           <Box sx={{ minWidth: 0, flexGrow: 1 }}>
@@ -108,22 +109,23 @@ function PortalShell() {
         </Toolbar>
         {desktop && (
           <Container maxWidth="lg">
-            <Tabs value={current} textColor="inherit" TabIndicatorProps={{ sx: { bgcolor: 'secondary.light', height: 3 } }} aria-label={t('portal.nav.label')}>
+            <Tabs value={current} textColor="inherit" TabIndicatorProps={{ sx: { bgcolor: 'secondary.light', height: 3 } }} aria-label={t('portal.nav.label')}
+              sx={{ '& .MuiTab-root': { color: alpha('#fff', 0.72) }, '& .MuiTab-root.Mui-selected': { color: '#fff' } }}>
               {items.map((n) => (
                 <Tab key={n.key} value={n.path} label={t(`portal.nav.${n.key}`)} icon={n.icon} iconPosition="start" component={RouterLink} to={n.path}
-                  sx={{ minHeight: 48, opacity: 0.9, '&.Mui-selected': { opacity: 1 } }} />
+                  sx={{ minHeight: 48, '& svg': { fontSize: 20 } }} />
               ))}
             </Tabs>
           </Container>
         )}
       </AppBar>
 
-      <Container maxWidth="lg" sx={{ pt: 3 }} component="main">
+      <Container maxWidth="lg" sx={{ pt: { xs: 2.5, md: 4 } }} component="main">
         <Outlet />
       </Container>
 
       {!desktop && (
-        <Paper elevation={8} sx={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: (th) => th.zIndex.appBar }}>
+        <Paper elevation={8} sx={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: (th) => th.zIndex.appBar, borderTop: 1, borderColor: 'divider', borderRadius: 0, pb: 'env(safe-area-inset-bottom)' }}>
           <BottomNavigation showLabels value={current} component="nav" aria-label={t('portal.nav.label')}>
             {items.map((n) => (
               <BottomNavigationAction key={n.key} value={n.path} label={t(`portal.nav.${n.key}`)} icon={n.icon} component={RouterLink} to={n.path}

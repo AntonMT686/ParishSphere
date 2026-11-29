@@ -72,7 +72,7 @@ export function DataTable<T extends GridValidRowModel>({
 
   return (
     <Card>
-      {toolbar && <Box sx={{ p: 2, pb: 0 }}>{toolbar}</Box>}
+      {toolbar && <Box sx={{ p: 2, borderBottom: 1, borderColor: 'divider' }}>{toolbar}</Box>}
       <Box sx={{ height: height ?? 'auto', width: '100%' }}>
         <DataGrid<T>
           rows={data?.items ?? []}
@@ -110,7 +110,6 @@ export function DataTable<T extends GridValidRowModel>({
           sx={{
             border: 0,
             '& .MuiDataGrid-row': { cursor: onRowClick ? 'pointer' : 'default' },
-            '& .MuiDataGrid-columnHeaders': { bgcolor: 'action.hover' },
             '--DataGrid-overlayHeight': '220px',
           }}
           localeText={{ noRowsLabel: t('common.noRecords') }}

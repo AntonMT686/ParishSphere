@@ -1,3 +1,4 @@
+import Box from '@mui/material/Box';
 import AddIcon from '@mui/icons-material/GroupAddOutlined';
 import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
@@ -68,7 +69,9 @@ export function FamiliesPage() {
         toolbar={
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5}>
             <TextField label={t('people.searchFamilies')} value={q} onChange={(e) => setQ(e.target.value)} sx={{ maxWidth: { md: 360 } }} />
-            <OrgUnitPicker label={t('nav.anbiyam')} type="ANBIYAM" value={anbiyam} onChange={setAnbiyam} />
+            <Box sx={{ minWidth: { md: 240 }, flex: { md: '0 1 300px' } }}>
+              <OrgUnitPicker label={t('nav.anbiyam')} type="ANBIYAM" value={anbiyam} onChange={setAnbiyam} />
+            </Box>
             <TextField select label={t('common.status')} value={status} onChange={(e) => setStatus(e.target.value)} sx={{ minWidth: 200, maxWidth: { md: 240 } }}>
               <MenuItem value="">{t('common.all')}</MenuItem>
               {['ACTIVE', 'PENDING_ANBIYAM', 'INACTIVE', 'TRANSFERRED_OUT', 'MERGED'].map((s) => (

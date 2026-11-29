@@ -12,11 +12,15 @@ export interface EmptyStateProps {
 export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
   return (
     <Box sx={{ textAlign: 'center', py: 6, px: 2, color: 'text.secondary' }}>
-      {icon && <Box sx={{ fontSize: 48, mb: 1, '& svg': { fontSize: 48 } }}>{icon}</Box>}
+      {icon && (
+        <Box sx={{ width: 64, height: 64, mx: 'auto', mb: 2, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: 'action.hover', color: 'primary.main', '& svg': { fontSize: 30 } }}>
+          {icon}
+        </Box>
+      )}
       <Typography variant="h4" color="text.primary">
         {title}
       </Typography>
-      {description && <Typography sx={{ mt: 1, maxWidth: 420, mx: 'auto' }}>{description}</Typography>}
+      {description && <Typography variant="body2" sx={{ mt: 0.75, maxWidth: 420, mx: 'auto' }}>{description}</Typography>}
       {action && <Box sx={{ mt: 2 }}>{action}</Box>}
     </Box>
   );
