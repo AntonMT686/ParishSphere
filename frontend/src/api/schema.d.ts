@@ -2641,6 +2641,252 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/donations/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Config */
+        get: operations["public_config_api_v1_public_donations_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/donations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Public Donate */
+        post: operations["public_donate_api_v1_public_donations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/donations/{donation_id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify */
+        post: operations["verify_api_v1_public_donations__donation_id__verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/donations/{donation_id}/test-pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test Pay
+         * @description The test gateway's checkout page (development and demos only): returns what Razorpay would.
+         */
+        post: operations["test_pay_api_v1_public_donations__donation_id__test_pay_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/donations/{donation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Donation Status */
+        get: operations["donation_status_api_v1_public_donations__donation_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/donations/{donation_id}/receipt.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Receipt */
+        get: operations["receipt_api_v1_public_donations__donation_id__receipt_pdf_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/payments/webhook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Webhook
+         * @description Razorpay webhook (configure https://<parish>.<domain>/api/v1/public/payments/webhook).
+         */
+        post: operations["webhook_api_v1_public_payments_webhook_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal/donate/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Portal Config */
+        get: operations["portal_config_api_v1_portal_donate_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portal/donate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Portal Donate */
+        post: operations["portal_donate_api_v1_portal_donate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/donations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Donations */
+        get: operations["list_donations_api_v1_donations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/donations/{donation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Donation Detail */
+        get: operations["donation_detail_api_v1_donations__donation_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/donation-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Settings */
+        get: operations["read_settings_api_v1_donation_settings_get"];
+        /** Write Settings */
+        put: operations["write_settings_api_v1_donation_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/donation-purposes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Purposes */
+        get: operations["list_purposes_api_v1_donation_purposes_get"];
+        put?: never;
+        /** Create Purpose */
+        post: operations["create_purpose_api_v1_donation_purposes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/donation-purposes/{purpose_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Purpose */
+        put: operations["update_purpose_api_v1_donation_purposes__purpose_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/reports": {
         parameters: {
             query?: never;
@@ -4025,6 +4271,33 @@ export interface components {
             new_password: string;
         };
         /**
+         * CheckoutOut
+         * @description Everything the browser needs to open the gateway's checkout (no secrets).
+         */
+        CheckoutOut: {
+            /** Donation Id */
+            donation_id: string;
+            /** Code */
+            code: string;
+            /** Token */
+            token: string;
+            /** Gateway */
+            gateway: string;
+            /** Key Id */
+            key_id: string;
+            /** Order Id */
+            order_id: string;
+            /** Amount Paise */
+            amount_paise: number;
+            /** Currency */
+            currency: string;
+            /** Parish Name */
+            parish_name: string;
+            /** Description */
+            description: string;
+            prefill: components["schemas"]["Prefill"];
+        };
+        /**
          * ClergyOut
          * @description Who serves the parish today – visible to every signed-in user.
          */
@@ -4527,6 +4800,178 @@ export interface components {
             /** Status */
             status?: string | null;
         };
+        /** DonateConfig */
+        DonateConfig: {
+            /** Available */
+            available: boolean;
+            /** Parish Name */
+            parish_name: string;
+            /** Gateway */
+            gateway: string;
+            /** Allow Anonymous */
+            allow_anonymous: boolean;
+            /** Min Amount */
+            min_amount: string;
+            /** Max Amount */
+            max_amount: string;
+            /** Receipt Note */
+            receipt_note: string | null;
+            /** Purposes */
+            purposes: components["schemas"]["PurposeOut"][];
+        };
+        /** DonateIn */
+        DonateIn: {
+            /** Purpose Id */
+            purpose_id: string;
+            /** Amount */
+            amount: number | string;
+            /** Donor Name */
+            donor_name?: string | null;
+            /** Donor Email */
+            donor_email?: string | null;
+            /** Donor Phone */
+            donor_phone?: string | null;
+            /**
+             * Is Anonymous
+             * @default false
+             */
+            is_anonymous: boolean;
+            /** Message */
+            message?: string | null;
+        };
+        /** DonationDetail */
+        DonationDetail: {
+            /** Id */
+            id: string;
+            /** Code */
+            code: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Status */
+            status: string;
+            /** Amount */
+            amount: string;
+            /** Refunded Amount */
+            refunded_amount: string;
+            /** Purpose */
+            purpose: string;
+            /** Donor */
+            donor: string;
+            /** Donor Email */
+            donor_email: string | null;
+            /** Donor Phone */
+            donor_phone: string | null;
+            /** Is Anonymous */
+            is_anonymous: boolean;
+            /** Message */
+            message: string | null;
+            /** Family */
+            family: string | null;
+            /** Family Id */
+            family_id: string | null;
+            /** Organisation */
+            organisation: string | null;
+            /** Channel */
+            channel: string;
+            /** Gateway */
+            gateway: string;
+            /** Gateway Order Id */
+            gateway_order_id: string;
+            /** Gateway Payment Id */
+            gateway_payment_id: string | null;
+            /** Payment Method */
+            payment_method: string | null;
+            /** Paid At */
+            paid_at: string | null;
+            /** Failure Reason */
+            failure_reason: string | null;
+            /** Transaction Id */
+            transaction_id: string | null;
+            /** Transaction Code */
+            transaction_code: string | null;
+            /** Events */
+            events: components["schemas"]["GatewayEventOut"][];
+        };
+        /** DonationOut */
+        DonationOut: {
+            /** Id */
+            id: string;
+            /** Code */
+            code: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Status */
+            status: string;
+            /** Amount */
+            amount: string;
+            /** Refunded Amount */
+            refunded_amount: string;
+            /** Purpose */
+            purpose: string;
+            /** Donor */
+            donor: string;
+            /** Donor Email */
+            donor_email: string | null;
+            /** Donor Phone */
+            donor_phone: string | null;
+            /** Is Anonymous */
+            is_anonymous: boolean;
+            /** Message */
+            message: string | null;
+            /** Family */
+            family: string | null;
+            /** Family Id */
+            family_id: string | null;
+            /** Organisation */
+            organisation: string | null;
+            /** Channel */
+            channel: string;
+            /** Gateway */
+            gateway: string;
+            /** Gateway Order Id */
+            gateway_order_id: string;
+            /** Gateway Payment Id */
+            gateway_payment_id: string | null;
+            /** Payment Method */
+            payment_method: string | null;
+            /** Paid At */
+            paid_at: string | null;
+            /** Failure Reason */
+            failure_reason: string | null;
+            /** Transaction Id */
+            transaction_id: string | null;
+            /** Transaction Code */
+            transaction_code: string | null;
+        };
+        /** DonationStatusOut */
+        DonationStatusOut: {
+            /** Id */
+            id: string;
+            /** Code */
+            code: string;
+            /** Status */
+            status: string;
+            /** Amount */
+            amount: string;
+            /** Purpose */
+            purpose: string;
+            /** Donor Name */
+            donor_name: string | null;
+            /** Is Anonymous */
+            is_anonymous: boolean;
+            /** Paid At */
+            paid_at: string | null;
+            /** Failure Reason */
+            failure_reason: string | null;
+            /** Receipt Available */
+            receipt_available: boolean;
+        };
         /** DownloadOut */
         DownloadOut: {
             /** Url */
@@ -4767,6 +5212,22 @@ export interface components {
              * @description Username or email
              */
             username: string;
+        };
+        /** GatewayEventOut */
+        GatewayEventOut: {
+            /** Event Type */
+            event_type: string;
+            /** Outcome */
+            outcome: string;
+            /**
+             * Received At
+             * Format: date-time
+             */
+            received_at: string;
+            /** Summary */
+            summary: {
+                [key: string]: unknown;
+            };
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -5575,6 +6036,19 @@ export interface components {
         Page_DioceseOut_: {
             /** Items */
             items: components["schemas"]["DioceseOut"][];
+            /** Page */
+            page: number;
+            /** Size */
+            size: number;
+            /** Total */
+            total: number;
+            /** Pages */
+            pages: number;
+        };
+        /** Page[DonationOut] */
+        Page_DonationOut_: {
+            /** Items */
+            items: components["schemas"]["DonationOut"][];
             /** Page */
             page: number;
             /** Size */
@@ -6483,6 +6957,15 @@ export interface components {
             /** Default */
             default: boolean;
         };
+        /** Prefill */
+        Prefill: {
+            /** Name */
+            name: string | null;
+            /** Email */
+            email: string | null;
+            /** Contact */
+            contact: string | null;
+        };
         /** PreviewAssignee */
         PreviewAssignee: {
             /** Name */
@@ -6807,6 +7290,91 @@ export interface components {
             /** Attachments */
             attachments: components["schemas"]["AttachmentOut"][];
         };
+        /** PurposeAdminOut */
+        PurposeAdminOut: {
+            /** Id */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Name Local */
+            name_local: string | null;
+            /** Description */
+            description: string | null;
+            /** Suggested Amounts */
+            suggested_amounts: number[];
+            /** To Family Anbiyam */
+            to_family_anbiyam: boolean;
+            /** Category Id */
+            category_id: string;
+            /** Category */
+            category: string;
+            /** Org Unit Id */
+            org_unit_id: string | null;
+            /** Org Unit */
+            org_unit: string | null;
+            /** Is Public */
+            is_public: boolean;
+            /** Is Active */
+            is_active: boolean;
+            /** Sort Order */
+            sort_order: number;
+        };
+        /** PurposeIn */
+        PurposeIn: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Name Local */
+            name_local?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Category Id */
+            category_id: string;
+            /** Org Unit Id */
+            org_unit_id?: string | null;
+            /**
+             * To Family Anbiyam
+             * @default false
+             */
+            to_family_anbiyam: boolean;
+            /** Suggested Amounts */
+            suggested_amounts?: number[];
+            /**
+             * Is Public
+             * @default true
+             */
+            is_public: boolean;
+            /**
+             * Is Active
+             * @default true
+             */
+            is_active: boolean;
+            /**
+             * Sort Order
+             * @default 100
+             */
+            sort_order: number;
+        };
+        /** PurposeOut */
+        PurposeOut: {
+            /** Id */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Name Local */
+            name_local: string | null;
+            /** Description */
+            description: string | null;
+            /** Suggested Amounts */
+            suggested_amounts: number[];
+            /** To Family Anbiyam */
+            to_family_anbiyam: boolean;
+        };
         /** ReasonIn */
         ReasonIn: {
             /** Reason */
@@ -7066,6 +7634,78 @@ export interface components {
              * @enum {string}
              */
             previous_head_relationship: "HEAD" | "SPOUSE" | "SON" | "DAUGHTER" | "FATHER" | "MOTHER" | "BROTHER" | "SISTER" | "GRANDSON" | "GRANDDAUGHTER" | "SON_IN_LAW" | "DAUGHTER_IN_LAW" | "FATHER_IN_LAW" | "MOTHER_IN_LAW" | "GRANDFATHER" | "GRANDMOTHER" | "NEPHEW" | "NIECE" | "OTHER_RELATIVE" | "OTHER";
+        };
+        /** SettingsIn */
+        SettingsIn: {
+            /** Enabled */
+            enabled: boolean;
+            /** Gateway */
+            gateway: string;
+            /** Razorpay Key Id */
+            razorpay_key_id?: string | null;
+            /**
+             * Razorpay Key Secret
+             * @description Write-only; omit to keep
+             */
+            razorpay_key_secret?: string | null;
+            /**
+             * Razorpay Webhook Secret
+             * @description Write-only; omit to keep
+             */
+            razorpay_webhook_secret?: string | null;
+            /** Account Id */
+            account_id?: string | null;
+            /**
+             * Public Enabled
+             * @default true
+             */
+            public_enabled: boolean;
+            /**
+             * Allow Anonymous
+             * @default true
+             */
+            allow_anonymous: boolean;
+            /**
+             * Min Amount
+             * @default 10
+             */
+            min_amount: number | string;
+            /**
+             * Max Amount
+             * @default 500000
+             */
+            max_amount: number | string;
+            /** Receipt Note */
+            receipt_note?: string | null;
+        };
+        /** SettingsOut */
+        SettingsOut: {
+            /** Enabled */
+            enabled: boolean;
+            /** Gateway */
+            gateway: string;
+            /** Razorpay Key Id */
+            razorpay_key_id: string | null;
+            /** Has Key Secret */
+            has_key_secret: boolean;
+            /** Has Webhook Secret */
+            has_webhook_secret: boolean;
+            /** Webhook Url */
+            webhook_url: string;
+            /** Account Id */
+            account_id: string | null;
+            /** Public Enabled */
+            public_enabled: boolean;
+            /** Allow Anonymous */
+            allow_anonymous: boolean;
+            /** Min Amount */
+            min_amount: string;
+            /** Max Amount */
+            max_amount: string;
+            /** Receipt Note */
+            receipt_note: string | null;
+            /** Test Gateway Allowed */
+            test_gateway_allowed: boolean;
         };
         /** SourceRef */
         SourceRef: {
@@ -7342,6 +7982,16 @@ export interface components {
             currency: string;
             /** Diocese Name */
             diocese_name: string;
+        };
+        /** TestPayIn */
+        TestPayIn: {
+            /** Token */
+            token: string;
+            /**
+             * Succeed
+             * @default true
+             */
+            succeed: boolean;
         };
         /** TransferOutIn */
         TransferOutIn: {
@@ -7772,6 +8422,17 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** VerifyIn */
+        VerifyIn: {
+            /** Token */
+            token: string;
+            /** Razorpay Order Id */
+            razorpay_order_id: string;
+            /** Razorpay Payment Id */
+            razorpay_payment_id: string;
+            /** Razorpay Signature */
+            razorpay_signature: string;
         };
         /** WorkflowRef */
         WorkflowRef: {
@@ -13753,6 +14414,495 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PortalSettings"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_config_api_v1_public_donations_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DonateConfig"];
+                };
+            };
+        };
+    };
+    public_donate_api_v1_public_donations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DonateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_api_v1_public_donations__donation_id__verify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                donation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DonationStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    test_pay_api_v1_public_donations__donation_id__test_pay_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                donation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TestPayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    donation_status_api_v1_public_donations__donation_id__get: {
+        parameters: {
+            query: {
+                token: string;
+            };
+            header?: never;
+            path: {
+                donation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DonationStatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    receipt_api_v1_public_donations__donation_id__receipt_pdf_get: {
+        parameters: {
+            query: {
+                token: string;
+            };
+            header?: never;
+            path: {
+                donation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    webhook_api_v1_public_payments_webhook_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-razorpay-signature"?: string;
+                "x-razorpay-event-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    portal_config_api_v1_portal_donate_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DonateConfig"];
+                };
+            };
+        };
+    };
+    portal_donate_api_v1_portal_donate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DonateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_donations_api_v1_donations_get: {
+        parameters: {
+            query?: {
+                status?: string | null;
+                purpose?: string | null;
+                q?: string | null;
+                date_from?: string | null;
+                date_to?: string | null;
+                page?: number;
+                size?: number;
+                /** @description e.g. `name,-created_at` */
+                sort?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_DonationOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    donation_detail_api_v1_donations__donation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                donation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DonationDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_settings_api_v1_donation_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+        };
+    };
+    write_settings_api_v1_donation_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_purposes_api_v1_donation_purposes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurposeAdminOut"][];
+                };
+            };
+        };
+    };
+    create_purpose_api_v1_donation_purposes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PurposeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurposeAdminOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_purpose_api_v1_donation_purposes__purpose_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                purpose_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PurposeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PurposeAdminOut"];
                 };
             };
             /** @description Validation Error */

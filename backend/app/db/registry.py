@@ -8,6 +8,8 @@ import app.modules.activities.models
 import app.modules.activities.service  # workflow handlers
 import app.modules.attachments.models
 import app.modules.core.models
+import app.modules.donations.models
+import app.modules.donations.service  # default purposes + settings row
 import app.modules.finance.models
 import app.modules.finance.seeds  # default categories & cash account
 import app.modules.finance.service  # workflow handlers

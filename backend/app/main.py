@@ -22,6 +22,7 @@ from app.master.router import router as platform_router
 from app.modules.activities.router import actions_router, activities_router, calendar_router, meetings_router
 from app.modules.audit.router import router as audit_router
 from app.modules.dashboard.router import router as dashboard_router
+from app.modules.donations import router as donations
 from app.modules.finance.router import router as finance_router
 from app.modules.identity.router import router as auth_router
 from app.modules.notices.router import public_router as public_notices_router
@@ -148,6 +149,9 @@ def create_app() -> FastAPI:
     app.include_router(search_router, prefix=API_PREFIX)
     app.include_router(portal_router, prefix=API_PREFIX)
     app.include_router(portal_staff_router, prefix=API_PREFIX)
+    donation_routers = (donations.public_router, donations.webhook_router, donations.portal_router)
+    for r in (*donation_routers, donations.staff_router):
+        app.include_router(r, prefix=API_PREFIX)
     app.include_router(reports_router, prefix=API_PREFIX)
     for r in (activities_router, meetings_router, actions_router, calendar_router):
         app.include_router(r, prefix=API_PREFIX)

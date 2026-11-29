@@ -96,6 +96,10 @@ PERMISSION_CATALOG: dict[str, dict[str, str]] = {
         "export": "Export financial reports",
         "configure": "Manage accounts and categories",
     },
+    "donation": {
+        "view": "View online donations and their payment status",
+        "configure": "Configure online donations, purposes and the payment gateway",
+    },
     "finance_period": {
         "view": "View monthly periods and statements",
         "submit": "Close a month and submit the statement",
@@ -274,6 +278,7 @@ SYSTEM_ROLES: tuple[RoleDef, ...] = (
             "report.*",
             "workflow.view",
             "finance.view_summary",
+            "donation.view",
         ),
     ),
     RoleDef(
@@ -283,6 +288,7 @@ SYSTEM_ROLES: tuple[RoleDef, ...] = (
         "Maintains parish accounts and prepares monthly statements.",
         _perms(
             "finance.*",
+            "donation.*",
             "finance_period.view",
             "finance_period.submit",
             "family.view",

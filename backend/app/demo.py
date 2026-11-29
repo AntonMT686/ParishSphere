@@ -567,6 +567,47 @@ def _build(
     })  # fmt: skip
     log(f"member portal: family {fernando['code']} can sign in (one correction request waiting)")
 
+    # ------------------------------------------------------------------ online donations (test gateway)
+    # No real money: the built-in test gateway runs the same verified checkout as Razorpay.
+    api.put("peter", "/donation-settings", {
+        "enabled": True, "gateway": "TEST", "account_id": bank, "public_enabled": True, "allow_anonymous": True,
+        "min_amount": "10", "max_amount": "200000",
+        "receipt_note": "Donations to St. Mary's Church are eligible for deduction under section 80G (demo text).",
+    })  # fmt: skip
+    purposes = {
+        p["code"]: p["id"]
+        for p in api.c.get("/api/v1/public/donations/config", headers=api.base).json()["purposes"]
+    }
+
+    def give(path: str, headers: dict[str, str], body: dict[str, Any], succeed: bool = True) -> None:
+        r = api.c.post(f"/api/v1{path}", json=body, headers=headers)
+        if r.status_code != 201:
+            raise DemoError(f"donation failed: {r.text[:300]}")
+        co = r.json()
+        paid = api.c.post(f"/api/v1/public/donations/{co['donation_id']}/test-pay",
+                          json={"token": co["token"], "succeed": succeed}, headers=api.base).json()  # fmt: skip
+        api.c.post(
+            f"/api/v1/public/donations/{co['donation_id']}/verify",
+            json={**paid, "token": co["token"]},
+            headers=api.base,
+        )
+
+    give("/public/donations", api.base, {"purpose_id": purposes["BUILDING"], "amount": "10000", "donor_name": "Dr. Alphonse Raj",
+                                         "donor_email": "alphonse@example.org", "message": "For the new parish hall."})  # fmt: skip
+    give(
+        "/public/donations",
+        api.base,
+        {"purpose_id": purposes["CHARITY"], "amount": "2500", "is_anonymous": True},
+    )
+    give(
+        "/public/donations",
+        api.base,
+        {"purpose_id": purposes["GENERAL"], "amount": "500", "donor_name": "Visitor from Bengaluru"},
+        succeed=False,
+    )
+    give("/portal/donate", api.h(family_login), {"purpose_id": purposes["FESTIVAL"], "amount": "1000"})
+    log("online donations: on (test gateway), 3 paid + 1 failed")
+
 
 def _admin_password_check(api: Api, admin: str) -> None:
     """The administrator must be able to sign in with the demo password (the one given to provision-parish)."""

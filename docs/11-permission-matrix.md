@@ -99,6 +99,8 @@ Scope: **PARISH** = parish-wide only; **ORG_UNIT** = assigned for one organisati
 | `finance.reject` — Reject transactions |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  | ✓ |  |  |
 | `finance.export` — Export financial reports |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |
 | `finance.configure` — Manage accounts and categories |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |
+| `donation.view` — View online donations and their payment status | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  |  |  |  |  |
+| `donation.configure` — Configure online donations, purposes and the payment gateway |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |
 | `finance_period.view` — View monthly periods and statements |  | ✓ | ✓ |  | ✓ |  |  |  |  |  |  |  | ✓ |  |  |
 | `finance_period.submit` — Close a month and submit the statement |  | ✓ |  |  | ✓ |  |  |  |  |  |  |  |  |  |  |
 | `finance_period.approve` — Approve monthly statements |  | ✓ |  |  |  |  |  |  |  |  |  |  | ✓ |  |  |
