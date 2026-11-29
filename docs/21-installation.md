@@ -44,7 +44,7 @@ Every demo user's password is `ChangeMe-Now1`, or the value given with `--passwo
 | `jerome` | Youth Society President | Reviews the society's activities |
 | `kevin` | Youth Society Secretary | Records society activities and meetings |
 | `thomas` | Parishioner | Own family, donations, notices, events |
-| `FAM000002` | Member portal (Fernando family) | The family portal: home, family, notices, donations with receipts, correction requests |
+| `FAM000002` | Member portal (Fernando family) — can also give online (test gateway) | The family portal: home, family, notices, donations with receipts, correction requests |
 | `admin` | Parish Administrator | Users, roles, workflows, settings, audit log |
 
 **The demo story (about 10 minutes):**
@@ -139,6 +139,8 @@ The parish administrator receives a link by email to set their password. They th
 5. review **Workflows**.
 
 For a UAT or sales demo on the server (never on a live parish): `make prod-seed-demo`.
+
+**Online donations:** connect the parish's own Razorpay account under Finance → Online donations → Settings. Steps in [23 — Online Donations](23-online-donations.md#connecting-razorpay). The test gateway is refused in production.
 
 ## 3. Operations
 

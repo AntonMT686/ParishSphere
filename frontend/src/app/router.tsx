@@ -42,6 +42,9 @@ import { ReportPage } from '@/features/reports/ReportPage';
 import { ReportsPage } from '@/features/reports/ReportsPage';
 import { SearchPage } from '@/features/search/SearchPage';
 import { PortalDonationsPage } from '@/features/portal/PortalDonationsPage';
+import { DonateLayout, PublicDonatePage, PublicThankYouPage } from '@/features/donations/DonatePages';
+import { PortalDonatePage, PortalThankYouPage } from '@/features/donations/PortalDonatePage';
+import { DonationDetailPage, DonationSettingsPage, DonationsPage } from '@/features/donations/StaffDonationPages';
 import { PortalFamilyPage } from '@/features/portal/PortalFamilyPage';
 import { PortalHomePage } from '@/features/portal/PortalHomePage';
 import { PortalLayout } from '@/features/portal/PortalLayout';
@@ -71,6 +74,14 @@ export const routes: RouteObject[] = [
     ],
   },
   {
+    // Online donations for donors without a login (and anyone else).
+    element: <DonateLayout />,
+    children: [
+      { path: '/donate', element: <PublicDonatePage /> },
+      { path: '/donate/thank-you/:donationId', element: <PublicThankYouPage /> },
+    ],
+  },
+  {
     element: <RequireAuth />,
     children: [
       { element: <AuthLayout />, children: [{ path: '/change-password', element: <ChangePasswordPage /> }] },
@@ -84,6 +95,8 @@ export const routes: RouteObject[] = [
           { path: 'notices', element: <PortalNoticesPage /> },
           { path: 'notices/:noticeId', element: <PortalNoticePage /> },
           { path: 'donations', element: <PortalDonationsPage /> },
+          { path: 'donate', element: <PortalDonatePage /> },
+          { path: 'donate/thank-you/:donationId', element: <PortalThankYouPage /> },
           { path: 'requests', element: <PortalRequestsPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
@@ -123,6 +136,9 @@ export const routes: RouteObject[] = [
           { path: '/notices/:noticeId', element: guarded('notice.view', <NoticeDetailPage />) },
           { path: '/notices/:noticeId/edit', element: guarded('notice.update', <NoticeFormPage />) },
           { path: '/search', element: <SearchPage /> },
+          { path: '/finance/donations', element: guarded('donation.view', <DonationsPage />) },
+          { path: '/finance/donations/settings', element: guarded('donation.configure', <DonationSettingsPage />) },
+          { path: '/finance/donations/:donationId', element: guarded('donation.view', <DonationDetailPage />) },
           { path: '/portal-requests', element: guarded('family.view', <PortalRequestsListPage />) },
           { path: '/portal-requests/:requestId', element: guarded('family.view', <PortalRequestPage />) },
           { path: '/reports', element: guarded('report.view', <ReportsPage />) },

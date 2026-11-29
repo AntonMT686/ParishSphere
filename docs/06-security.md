@@ -69,7 +69,7 @@ sequenceDiagram
 - Secrets via environment / secret manager; never in code or repo. `.env.example` only.
 - Tenant DB passwords encrypted with Fernet (`PS_SECRET_ENCRYPTION_KEY`).
 - MySQL at-rest encryption (InnoDB tablespace encryption / encrypted volumes); encrypted backups.
-- Payment data: never stored; only gateway references (phase 2), webhook signatures verified.
+- Payment data: never stored; only gateway references (order/payment ids, method name, amounts). Checkout signatures and webhooks are HMAC-verified and the payment status is read back from the gateway before a gift counts; see [23](23-online-donations.md).
 
 ## 7. Audit logging
 

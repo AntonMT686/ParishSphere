@@ -86,6 +86,9 @@ export function LoginPage() {
           <Link component={RouterLink} to="/forgot-password" textAlign="center" variant="body2">
             {t('auth.forgot')}
           </Link>
+          <Link component={RouterLink} to="/donate" textAlign="center" variant="body2">
+            {t('donate.linkFromLogin')}
+          </Link>
         </Stack>
       </Box>
     </AuthCard>

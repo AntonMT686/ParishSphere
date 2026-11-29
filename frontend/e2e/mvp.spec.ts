@@ -189,6 +189,26 @@ test('A family signs in to the member portal and its correction is approved', as
   await expect(fam.getByRole('list', { name: 'Donations' })).toBeVisible();
 });
 
+test('A visitor donates online; the gift is verified, receipted and in the ledger', async ({ browser }) => {
+  const visitor = await (await browser.newContext()).newPage();
+  await visitor.goto('/login');
+  await visitor.getByRole('link', { name: 'Donate online' }).click();
+  await expect(visitor.getByRole('heading', { name: 'Make a donation' })).toBeVisible();
+  await visitor.getByRole('radio', { name: /Building fund/ }).click();
+  await visitor.getByLabel('Amount (₹)').fill('2500');
+  await visitor.getByLabel(/^Your name/).fill(`E2E Donor ${stamp}`);
+  await visitor.getByRole('button', { name: 'Donate ₹2,500 securely' }).click();
+  await visitor.getByRole('dialog', { name: 'Test payment' }).getByRole('button', { name: 'Pay (test)' }).click();
+  await expect(visitor.getByRole('heading', { name: `Thank you, E2E Donor ${stamp}!` })).toBeVisible();
+  const [receipt] = await Promise.all([visitor.waitForEvent('download'), visitor.getByRole('button', { name: 'Download receipt' }).click()]);
+  expect(receipt.suggestedFilename()).toMatch(/^receipt-DON-.*\.pdf$/);
+  const peter = await signIn(browser, 'peter');
+  await peter.goto('/finance/donations');
+  await peter.getByText(`E2E Donor ${stamp}`).click();
+  await peter.getByRole('link', { name: /^TXN-/ }).click();
+  await expect(peter.getByText('Approved').first()).toBeVisible(); // posted to the ledger, already approved
+});
+
 test('Audit log shows the journey', async ({ browser }) => {
   const admin = await signIn(browser, 'admin');
   await admin.goto('/admin/audit');

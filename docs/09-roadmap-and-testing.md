@@ -34,7 +34,7 @@
 | T15 | Global search, MVP reports, audit viewer | T8–T13 | Exports work |
 | T16 | Hardening, e2e, prod compose, demo seed, install guide | all | Demo-ready MVP |
 
-**Phase 2:** T17 Member portal ✓ ([22](22-member-portal.md)) · T18 Donations (Razorpay, webhooks, receipts) · T19 Festivals & budgets · T20 Documents/versions/digitisation (+ OCR) · T21 Configurable registers & custom fields (marriage, sacraments, Niyanasthanam) · T22 Excel import & bulk registration · T23 Diocese analytics · T24 Backup/restore tooling · T25 SMS/WhatsApp.
+**Phase 2:** T17 Member portal ✓ ([22](22-member-portal.md)) · T18 Donations (Razorpay, webhooks, receipts) ✓ ([23](23-online-donations.md)) · T19 Festivals & budgets · T20 Documents/versions/digitisation (+ OCR) · T21 Configurable registers & custom fields (marriage, sacraments, Niyanasthanam) · T22 Excel import & bulk registration · T23 Diocese analytics · T24 Backup/restore tooling · T25 SMS/WhatsApp.
 
 ## 3. MVP for the first parish demo
 

@@ -11,6 +11,7 @@ import FamilyIcon from '@mui/icons-material/FamilyRestroomOutlined';
 import HistoryIcon from '@mui/icons-material/HistoryOutlined';
 import HubIcon from '@mui/icons-material/HubOutlined';
 import MenuBookIcon from '@mui/icons-material/MenuBookOutlined';
+import VolunteerIcon from '@mui/icons-material/VolunteerActivismOutlined';
 import EditNoteIcon from '@mui/icons-material/EditNoteOutlined';
 import PeopleIcon from '@mui/icons-material/PeopleAltOutlined';
 import ReceiptIcon from '@mui/icons-material/ReceiptLongOutlined';
@@ -76,6 +77,7 @@ export const NAVIGATION: NavSection[] = [
     items: [
       { key: 'transactions', path: '/finance/transactions', icon: <ReceiptIcon />, permission: ['finance.view', 'finance.create'] },
       { key: 'statements', path: '/finance/statements', icon: <AssessmentIcon />, permission: 'finance_period.view' },
+      { key: 'donations', path: '/finance/donations', icon: <VolunteerIcon />, permission: 'donation.view' },
       { key: 'accounts', path: '/finance/accounts', icon: <AccountBalanceIcon />, permission: ['finance.view', 'finance.configure'] },
     ],
   },

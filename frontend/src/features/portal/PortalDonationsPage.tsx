@@ -10,6 +10,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
+import { Link as RouterLink } from 'react-router-dom';
 import { downloadFile } from '@/api/client';
 import { useFeedback } from '@/design-system';
 import { inr } from '@/features/finance/api';
@@ -43,7 +44,7 @@ export function PortalDonationsPage() {
           </CardContent></Card>
         </Grid>
       </Grid>
-      <Alert severity="info" icon={<VolunteerIcon />}>{t('portal.donateSoon')}</Alert>
+      <Button variant="contained" size="large" startIcon={<VolunteerIcon />} component={RouterLink} to="/portal/donate" sx={{ alignSelf: 'flex-start' }}>{t('portal.donateNow')}</Button>
       <Card>
         <CardContent>
           {d.items.length === 0 && <Typography color="text.secondary">{t('dashboard.noDonations')}</Typography>}
