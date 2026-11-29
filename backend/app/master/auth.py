@@ -6,8 +6,8 @@ grant access to parish data. Refresh-token sessions are added in T3.
 
 from __future__ import annotations
 
-from datetime import timedelta
-from typing import Annotated
+from datetime import UTC, timedelta
+from typing import Annotated, Any
 
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -79,9 +79,26 @@ def authenticate_platform_user(
     return user
 
 
-def issue_platform_token(user: PlatformUser) -> tuple[str, int]:
+# Console tokens are renewed while the console is in use (``POST /platform/auth/renew``), but never
+# beyond this many hours after the password was entered.
+PLATFORM_MAX_SESSION_HOURS = 12
+
+
+def issue_platform_token(user: PlatformUser, auth_time: int | None = None) -> tuple[str, int]:
     ttl = get_settings().access_token_ttl_minutes
-    return create_access_token(subject=user.public_id, token_type="platform", ttl_minutes=ttl), ttl * 60
+    auth_time = auth_time or int(utcnow().replace(tzinfo=UTC).timestamp())
+    token = create_access_token(
+        subject=user.public_id, token_type="platform", ttl_minutes=ttl, extra={"auth_time": auth_time}
+    )
+    return token, ttl * 60
+
+
+def renew_platform_token(user: PlatformUser, claims: dict[str, Any]) -> tuple[str, int]:
+    auth_time = int(claims.get("auth_time") or claims.get("iat") or 0)
+    now = int(utcnow().replace(tzinfo=UTC).timestamp())
+    if now - auth_time > PLATFORM_MAX_SESSION_HOURS * 3600:
+        raise NotAuthenticated("Please sign in again", code="SESSION_EXPIRED")
+    return issue_platform_token(user, auth_time)
 
 
 def get_current_platform_user(
@@ -101,6 +118,7 @@ def get_current_platform_user(
     if user is None or not user.is_active:
         raise NotAuthenticated()
     set_user_id(user.public_id)
+    user.token_claims = claims  # type: ignore[attr-defined]  (read by the renew endpoint)
     return user
 
 

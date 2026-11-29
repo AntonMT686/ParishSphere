@@ -30,7 +30,7 @@ import { useTranslation } from 'react-i18next';
 import { Navigate, Outlet, Link as RouterLink, useLocation } from 'react-router-dom';
 import { useTenantBranding } from '@/api/tenant';
 import { useUiStore } from '@/app/uiStore';
-import { useAuthStore } from '@/auth/authStore';
+import { isStaffAccount, useAuthStore } from '@/auth/authStore';
 import { IdleTimeoutDialog } from '@/auth/IdleTimeoutDialog';
 import { NotificationsBell } from '@/features/notifications/NotificationsBell';
 import { SUPPORTED_LANGUAGES } from '@/i18n';
@@ -50,7 +50,7 @@ const NAV = [
  */
 export function PortalLayout() {
   const user = useAuthStore((s) => s.user);
-  if (user && user.account_type === 'STAFF') return <Navigate to="/" replace />;
+  if (isStaffAccount(user)) return <Navigate to="/" replace />;
   return <PortalShell />;
 }
 

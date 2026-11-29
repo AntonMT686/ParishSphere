@@ -25,6 +25,8 @@ class MeOut(BaseModel):
     last_login_at: datetime | None
     # STAFF (administration) or FAMILY (member-portal login; staff screens are closed to it).
     account_type: str = "STAFF"
+    # Platform support session: when it ends (the screens show a banner). None for everyone else.
+    support_ends_at: datetime | None = None
     # Filled by RBAC (T4).
     roles: list[str] = []
     permissions: list[str] = []
@@ -41,6 +43,10 @@ class AuthTokenOut(BaseModel):
 class ChangePasswordIn(BaseModel):
     current_password: str = Field(min_length=1, max_length=256)
     new_password: str = Field(min_length=1, max_length=256)
+
+
+class SupportExchangeIn(BaseModel):
+    code: str = Field(min_length=20, max_length=200)
 
 
 class ForgotPasswordIn(BaseModel):

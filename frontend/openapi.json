@@ -95,6 +95,33 @@
         }
       }
     },
+    "/api/v1/platform/auth/renew": {
+      "post": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "Platform Renew",
+        "description": "Exchange a still-valid console token for a fresh one (at most 12 hours after signing in).",
+        "operationId": "platform_renew_api_v1_platform_auth_renew_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformTokenOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/platform/auth/me": {
       "get": {
         "tags": [
@@ -609,7 +636,7 @@
           "platform"
         ],
         "summary": "Reprovision Parish",
-        "description": "Re-run provisioning (idempotent) – used after a FAILED provisioning.",
+        "description": "Re-run provisioning (idempotent) \u2013 used after a FAILED provisioning.",
         "operationId": "reprovision_parish_api_v1_platform_parishes__parish_id__provision_post",
         "security": [
           {
@@ -708,6 +735,491 @@
         }
       }
     },
+    "/api/v1/platform/overview": {
+      "get": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "Overview",
+        "operationId": "overview_api_v1_platform_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/parishes/{parish_id}/stats": {
+      "get": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "Parish Stats",
+        "operationId": "parish_stats_api_v1_platform_parishes__parish_id__stats_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "parish_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Parish Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParishStatsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/parishes/{parish_id}/admins": {
+      "get": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "List Admins",
+        "operationId": "list_admins_api_v1_platform_parishes__parish_id__admins_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "parish_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Parish Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ParishAdminOut"
+                  },
+                  "title": "Response List Admins Api V1 Platform Parishes  Parish Id  Admins Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "Add Admin",
+        "operationId": "add_admin_api_v1_platform_parishes__parish_id__admins_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "parish_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Parish Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParishAdminCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCreatedOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/parishes/{parish_id}/admins/{admin_id}/reset-password": {
+      "post": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "Reset Admin Password",
+        "description": "Help a parish administrator who is locked out. Only administrators can be reset from here.",
+        "operationId": "reset_admin_password_api_v1_platform_parishes__parish_id__admins__admin_id__reset_password_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "parish_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Parish Id"
+            }
+          },
+          {
+            "name": "admin_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Admin Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswordResetOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/parishes/{parish_id}/support": {
+      "post": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "Start Support",
+        "operationId": "start_support_api_v1_platform_parishes__parish_id__support_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "parish_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Parish Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportGrantIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportStartOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/support": {
+      "get": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "List Support",
+        "operationId": "list_support_api_v1_platform_support_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "parish",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Parish public id",
+              "title": "Parish"
+            },
+            "description": "Parish public id"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SupportGrantOut"
+                  },
+                  "title": "Response List Support Api V1 Platform Support Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/support/{grant_id}/end": {
+      "post": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "End Support",
+        "operationId": "end_support_api_v1_platform_support__grant_id__end_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "grant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Grant Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportGrantOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/parishes/{parish_id}/audit": {
+      "get": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "Parish Audit",
+        "operationId": "parish_audit_api_v1_platform_parishes__parish_id__audit_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "parish_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Parish Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlatformAuditOut"
+                  },
+                  "title": "Response Parish Audit Api V1 Platform Parishes  Parish Id  Audit Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tenant/branding": {
       "get": {
         "tags": [
@@ -761,6 +1273,48 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/LoginIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthTokenOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/support/exchange": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Support Exchange",
+        "description": "Start a platform support session from the one-time code the console handed out.",
+        "operationId": "support_exchange_api_v1_auth_support_exchange_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportExchangeIn"
               }
             }
           },
@@ -5821,7 +6375,7 @@
           "parish"
         ],
         "summary": "Get Profile",
-        "description": "Basic parish information – visible to every signed-in user.",
+        "description": "Basic parish information \u2013 visible to every signed-in user.",
         "operationId": "get_profile_api_v1_parish_profile_get",
         "responses": {
           "200": {
@@ -5962,7 +6516,7 @@
           "parish"
         ],
         "summary": "Clergy",
-        "description": "Priests serving the parish today (names and roles only) – for every signed-in user.",
+        "description": "Priests serving the parish today (names and roles only) \u2013 for every signed-in user.",
         "operationId": "clergy_api_v1_parish_clergy_get",
         "responses": {
           "200": {
@@ -6815,7 +7369,7 @@
           "workflow"
         ],
         "summary": "Preview",
-        "description": "Who would approve such a record now – for the selected workflow or for unsaved stages.",
+        "description": "Who would approve such a record now \u2013 for the selected workflow or for unsaved stages.",
         "operationId": "preview_api_v1_workflow_preview_post",
         "requestBody": {
           "content": {
@@ -16122,6 +16676,30 @@
         ],
         "title": "ActivityUpdate"
       },
+      "AdminCreatedOut": {
+        "properties": {
+          "admin": {
+            "$ref": "#/components/schemas/ParishAdminOut"
+          },
+          "temporary_password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temporary Password",
+            "description": "Shown once when no email was given; the admin must change it at sign-in"
+          }
+        },
+        "type": "object",
+        "required": [
+          "admin"
+        ],
+        "title": "AdminCreatedOut"
+      },
       "AgendaIn": {
         "properties": {
           "title": {
@@ -17687,7 +18265,7 @@
           "others"
         ],
         "title": "ClergyOut",
-        "description": "Who serves the parish today – visible to every signed-in user."
+        "description": "Who serves the parish today \u2013 visible to every signed-in user."
       },
       "ColumnOut": {
         "properties": {
@@ -21470,6 +22048,18 @@
             "title": "Account Type",
             "default": "STAFF"
           },
+          "support_ends_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Support Ends At"
+          },
           "roles": {
             "items": {
               "type": "string"
@@ -23866,6 +24456,37 @@
         ],
         "title": "NotificationOut"
       },
+      "OverviewOut": {
+        "properties": {
+          "dioceses": {
+            "type": "integer",
+            "title": "Dioceses"
+          },
+          "parishes": {
+            "type": "integer",
+            "title": "Parishes"
+          },
+          "by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Status"
+          },
+          "active_support_sessions": {
+            "type": "integer",
+            "title": "Active Support Sessions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dioceses",
+          "parishes",
+          "by_status",
+          "active_support_sessions"
+        ],
+        "title": "OverviewOut"
+      },
       "Page_ActionItemOut_": {
         "properties": {
           "items": {
@@ -24600,6 +25221,104 @@
         ],
         "title": "ParamOut"
       },
+      "ParishAdminCreate": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9._-]+$",
+            "title": "Username"
+          },
+          "full_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Full Name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "email"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "full_name"
+        ],
+        "title": "ParishAdminCreate"
+      },
+      "ParishAdminOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          },
+          "locked": {
+            "type": "boolean",
+            "title": "Locked"
+          },
+          "must_change_password": {
+            "type": "boolean",
+            "title": "Must Change Password"
+          },
+          "last_login_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Login At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "full_name",
+          "email",
+          "is_active",
+          "locked",
+          "must_change_password",
+          "last_login_at"
+        ],
+        "title": "ParishAdminOut"
+      },
       "ParishCreate": {
         "properties": {
           "address_line1": {
@@ -24899,6 +25618,17 @@
               }
             ],
             "title": "Admin Username"
+          },
+          "admin_temporary_password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Admin Temporary Password"
           }
         },
         "type": "object",
@@ -24917,6 +25647,47 @@
           "created_at"
         ],
         "title": "ParishOut"
+      },
+      "ParishStatsOut": {
+        "properties": {
+          "families": {
+            "type": "integer",
+            "title": "Families"
+          },
+          "members": {
+            "type": "integer",
+            "title": "Members"
+          },
+          "staff_users": {
+            "type": "integer",
+            "title": "Staff Users"
+          },
+          "portal_accounts": {
+            "type": "integer",
+            "title": "Portal Accounts"
+          },
+          "last_staff_login_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Staff Login At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "families",
+          "members",
+          "staff_users",
+          "portal_accounts",
+          "last_staff_login_at"
+        ],
+        "title": "ParishStatsOut"
       },
       "ParishStatusUpdate": {
         "properties": {
@@ -25022,6 +25793,49 @@
           "role"
         ],
         "title": "ParticipantOut"
+      },
+      "PasswordResetIn": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "pattern": "^(EMAIL|TEMPORARY)$",
+            "title": "Method"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "title": "PasswordResetIn"
+      },
+      "PasswordResetOut": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "temporary_password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temporary Password"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "message"
+        ],
+        "title": "PasswordResetOut"
       },
       "PeriodListOut": {
         "properties": {
@@ -25290,6 +26104,74 @@
           "name"
         ],
         "title": "PersonRef"
+      },
+      "PlatformAuditOut": {
+        "properties": {
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Occurred At"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "actor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor"
+          },
+          "entity_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Type"
+          },
+          "ip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ip"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "occurred_at",
+          "action",
+          "actor",
+          "entity_type",
+          "ip",
+          "details"
+        ],
+        "title": "PlatformAuditOut"
       },
       "PlatformLoginIn": {
         "properties": {
@@ -26585,7 +27467,7 @@
           "show_sacraments": {
             "type": "boolean",
             "title": "Show Sacraments",
-            "description": "Sacrament dates and places (baptism, communion…)",
+            "description": "Sacrament dates and places (baptism, communion\u2026)",
             "default": false
           },
           "show_donations": {
@@ -30102,6 +30984,160 @@
           "last_released"
         ],
         "title": "SummaryOut"
+      },
+      "SupportExchangeIn": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 20,
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "SupportExchangeIn"
+      },
+      "SupportGrantIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 5,
+            "title": "Reason"
+          },
+          "minutes": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 15.0,
+            "title": "Minutes",
+            "default": 60
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "SupportGrantIn"
+      },
+      "SupportGrantOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "parish_id": {
+            "type": "string",
+            "title": "Parish Id"
+          },
+          "parish_code": {
+            "type": "string",
+            "title": "Parish Code"
+          },
+          "parish_name": {
+            "type": "string",
+            "title": "Parish Name"
+          },
+          "platform_user": {
+            "type": "string",
+            "title": "Platform User"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "used_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Used At"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "ended_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended Reason"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "parish_id",
+          "parish_code",
+          "parish_name",
+          "platform_user",
+          "reason",
+          "created_at",
+          "expires_at",
+          "used_at",
+          "ended_at",
+          "ended_reason",
+          "state"
+        ],
+        "title": "SupportGrantOut"
+      },
+      "SupportStartOut": {
+        "properties": {
+          "grant": {
+            "$ref": "#/components/schemas/SupportGrantOut"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code",
+            "description": "One-time code, valid for two minutes"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "Parish address that signs the super admin in"
+          }
+        },
+        "type": "object",
+        "required": [
+          "grant",
+          "code",
+          "url"
+        ],
+        "title": "SupportStartOut"
       },
       "TaskBrief": {
         "properties": {

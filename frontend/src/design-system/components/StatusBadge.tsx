@@ -28,6 +28,8 @@ const STATUS_TONE: Record<string, Tone> = {
   SUSPENDED: 'error',
   FAILED: 'error',
   REFUNDED: 'default',
+  ENDED: 'default',
+  EXPIRED: 'default',
   CREATED: 'default',
   CANCELLED: 'default',
   INACTIVE: 'default',

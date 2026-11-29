@@ -35,7 +35,7 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const { control, handleSubmit, formState } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { parishCode: getStoredParishCode() ?? '', username: '', password: '' },
+    defaultValues: { parishCode: params.get('parish') ?? getStoredParishCode() ?? '', username: '', password: '' },
   });
 
   const onSubmit = async (values: FormValues) => {

@@ -23,6 +23,8 @@ if TYPE_CHECKING:
 
 bearer = HTTPBearer(auto_error=False)
 
+# Accounts that use the administration screens: parish staff, and platform support sessions.
+STAFF_ACCOUNTS = ("STAFF", "SUPPORT")
 # Family (and future individual member) portal accounts may only call these API areas.
 PORTAL_PATHS = ("/api/v1/portal/", "/api/v1/auth/", "/api/v1/notifications", "/api/v1/files/")
 
@@ -75,7 +77,7 @@ def get_auth_context(
     user = sess.user
     if user.public_id != claims["sub"] or not user.is_active or user.is_deleted:
         raise NotAuthenticated()
-    if user.account_type != "STAFF" and not request.url.path.startswith(PORTAL_PATHS):
+    if user.account_type not in STAFF_ACCOUNTS and not request.url.path.startswith(PORTAL_PATHS):
         raise PermissionDenied("This account can only use the member portal", code="PORTAL_ONLY")
     touch_session(sess)
     set_user_id(user.public_id)

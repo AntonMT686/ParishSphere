@@ -35,6 +35,7 @@ import { SUPPORTED_LANGUAGES } from '@/i18n';
 import { useOrgTypes, typePath } from '@/features/org/api';
 import { useTaskSummary } from '@/features/workflow/api';
 import { visibleNavigation, type NavItem } from './navigation';
+import { SupportBanner } from './SupportBanner';
 import { UserMenu } from './UserMenu';
 
 export const SIDEBAR_WIDTH = 264;
@@ -174,6 +175,7 @@ export function AdminLayout() {
             <NotificationsBell />
             <UserMenu />
           </Toolbar>
+          <SupportBanner />
         </AppBar>
         <Box component="main" sx={{ p: { xs: 2, md: 3 }, flexGrow: 1, maxWidth: 1600, width: '100%', mx: 'auto' }}>
           <Outlet />

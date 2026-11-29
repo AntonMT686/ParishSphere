@@ -24,6 +24,10 @@ import { ChangePasswordPage } from '@/features/auth/ChangePasswordPage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage';
+import { SupportSignInPage } from '@/features/auth/SupportSignInPage';
+import { PlatformLayout, PlatformLoginPage } from '@/features/platform/PlatformLayout';
+import { PlatformDiocesesPage, PlatformOverviewPage, PlatformParishesPage, PlatformSupportPage } from '@/features/platform/PlatformPages';
+import { PlatformParishPage } from '@/features/platform/PlatformParishPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { NotFoundPage } from '@/features/NotFoundPage';
 import { NotificationsPage } from '@/features/notifications/NotificationsPage';
@@ -71,6 +75,24 @@ export const routes: RouteObject[] = [
       { path: '/login', element: <RedirectIfAuthenticated><LoginPage /></RedirectIfAuthenticated> },
       { path: '/forgot-password', element: <RedirectIfAuthenticated><ForgotPasswordPage /></RedirectIfAuthenticated> },
       { path: '/reset-password', element: <ResetPasswordPage /> },
+      { path: '/support', element: <SupportSignInPage /> },
+    ],
+  },
+  {
+    // Platform console (super admins): its own sign-in, independent of any parish session.
+    path: '/platform/login',
+    element: <PlatformLoginPage />,
+  },
+  {
+    path: '/platform',
+    element: <PlatformLayout />,
+    children: [
+      { index: true, element: <PlatformOverviewPage /> },
+      { path: 'parishes', element: <PlatformParishesPage /> },
+      { path: 'parishes/:parishId', element: <PlatformParishPage /> },
+      { path: 'dioceses', element: <PlatformDiocesesPage /> },
+      { path: 'support', element: <PlatformSupportPage /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
   {

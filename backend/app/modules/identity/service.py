@@ -172,7 +172,12 @@ def login(
         session.commit()
         raise AccountLocked()
 
-    if not verify_password(user.password_hash, password) or not user.is_active:
+    # Platform support accounts have no usable password: they are entered only through a support grant.
+    if (
+        user.account_type == "SUPPORT"
+        or not verify_password(user.password_hash, password)
+        or not user.is_active
+    ):
         counter().hit(rl_key, window)
         user.failed_login_count += 1
         remarks = "inactive account" if user.is_active is False else "bad password"

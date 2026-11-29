@@ -82,7 +82,8 @@ class ParishCreate(_AddressIn):
     language: str = Field(default="en", pattern=r"^(en|ta)$")
     currency: str = Field(default="INR", min_length=3, max_length=3)
     fy_start_month: int = Field(default=4, ge=1, le=12)
-    # Initial parish administrator; an invitation ("set your password") email is sent.
+    # Initial parish administrator: with an email an invitation ("set your password") is sent, without
+    # one a temporary password is returned once.
     admin_username: str | None = Field(
         default=None, min_length=3, max_length=100, pattern=r"^[A-Za-z0-9._-]+$"
     )
@@ -109,6 +110,8 @@ class ParishOut(_Out):
     last_error: str | None
     created_at: datetime
     admin_username: str | None = None
+    # Only in the response that created the parish, when the administrator has no email address.
+    admin_temporary_password: str | None = None
 
 
 class TenantBrandingOut(BaseModel):

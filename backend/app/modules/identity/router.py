@@ -9,10 +9,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.common.audit import record_audit
+from app.common.ratelimit import counter
 from app.core.config import get_settings
 from app.core.errors import AppError, NotFound
-from app.modules.identity import service
-from app.modules.identity.deps import Auth
+from app.modules.identity import service, support
+from app.modules.identity.deps import STAFF_ACCOUNTS, Auth
 from app.modules.identity.models import User, UserSession
 from app.modules.identity.schemas import (
     AuthTokenOut,
@@ -23,6 +24,7 @@ from app.modules.identity.schemas import (
     MessageOut,
     ResetPasswordIn,
     SessionOut,
+    SupportExchangeIn,
 )
 from app.modules.rbac.service import EffectivePermissions, effective_permissions
 from app.tenancy.deps import CurrentTenant, TenantSession
@@ -75,11 +77,15 @@ def _verify_csrf(request: Request) -> None:
         raise CsrfFailed()
 
 
-def _me(db: Session, user: User, eff: EffectivePermissions | None = None) -> MeOut:
+def _me(
+    db: Session, user: User, eff: EffectivePermissions | None = None, sess: UserSession | None = None
+) -> MeOut:
     eff = eff or effective_permissions(db, user)
     out = MeOut.model_validate(user)
-    if user.account_type != "STAFF":  # portal accounts carry no staff permissions to the client
+    if user.account_type not in STAFF_ACCOUNTS:  # portal accounts carry no staff permissions to the client
         return out
+    if user.account_type == support.SUPPORT and sess is not None:
+        out.support_ends_at = sess.expires_at
     out.roles = sorted(eff.role_codes)
     out.permissions = sorted(eff.all_codes)
     return out
@@ -90,7 +96,7 @@ def _token_out(db: Session, issued: service.IssuedTokens) -> AuthTokenOut:
         access_token=issued.access_token,
         expires_in=issued.expires_in,
         idle_timeout_seconds=get_settings().idle_timeout_minutes * 60,
-        user=_me(db, issued.user),
+        user=_me(db, issued.user, sess=issued.session),
     )
 
 
@@ -100,6 +106,20 @@ def login(
     body: LoginIn, request: Request, response: Response, tenant: CurrentTenant, db: TenantSession
 ) -> AuthTokenOut:
     issued = service.login(db, tenant, body.username, body.password, request)
+    _set_auth_cookies(response, issued.refresh_token)
+    return _token_out(db, issued)
+
+
+@router.post("/support/exchange", response_model=AuthTokenOut)
+def support_exchange(
+    body: SupportExchangeIn, request: Request, response: Response, tenant: CurrentTenant, db: TenantSession
+) -> AuthTokenOut:
+    """Start a platform support session from the one-time code the console handed out."""
+    key = f"support-ip:{service.client_ip(request) or 'unknown'}"
+    if counter().get(key) >= 20:
+        raise service.RateLimited()
+    counter().hit(key, 3600)
+    issued = support.exchange_code(db, tenant, body.code, request)
     _set_auth_cookies(response, issued.refresh_token)
     return _token_out(db, issued)
 
@@ -151,7 +171,7 @@ def logout_all(request: Request, auth: Auth, db: TenantSession) -> Response:
 
 @router.get("/me", response_model=MeOut)
 def me(auth: Auth) -> MeOut:
-    return _me(auth.db, auth.user, auth.permissions)
+    return _me(auth.db, auth.user, auth.permissions, auth.session)
 
 
 @router.post("/password/change", response_model=MessageOut)

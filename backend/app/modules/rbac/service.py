@@ -179,6 +179,7 @@ def count_active_admins(
             assignment_active_clause(today),
             User.is_active.is_(True),
             User.is_deleted.is_(False),
+            User.account_type == "STAFF",  # platform support accounts never count as an administrator
         )
     )
     if excluding_user is not None:
@@ -305,6 +306,7 @@ def users_with_permission(
             assignment_active_clause(),
             User.is_active.is_(True),
             User.is_deleted.is_(False),
+            User.account_type == "STAFF",  # support accounts are never asked to review or approve
         )
     )
     if org_unit_id is None:

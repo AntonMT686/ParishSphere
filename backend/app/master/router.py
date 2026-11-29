@@ -9,7 +9,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.orm import joinedload
 
 from app.common.pagination import Page, PageQuery, apply_sort, paginate
-from app.core.errors import Conflict, NotFound, ValidationFailed
+from app.core.errors import Conflict, NotFound
 from app.db.tenant import tenant_session_scope
 from app.master.auth import (
     CurrentPlatformUser,
@@ -18,6 +18,7 @@ from app.master.auth import (
     allowed_diocese_ids,
     authenticate_platform_user,
     issue_platform_token,
+    renew_platform_token,
 )
 from app.master.models import Diocese, Parish, ParishStatus, PlatformAuditLog
 from app.master.schemas import (
@@ -68,6 +69,13 @@ def _audit(
 def platform_login(body: PlatformLoginIn, session: MasterSession, request: Request) -> PlatformTokenOut:
     user = authenticate_platform_user(session, body.email, body.password, request)
     token, expires_in = issue_platform_token(user)
+    return PlatformTokenOut(access_token=token, expires_in=expires_in)
+
+
+@router.post("/auth/renew", response_model=PlatformTokenOut)
+def platform_renew(user: CurrentPlatformUser) -> PlatformTokenOut:
+    """Exchange a still-valid console token for a fresh one (at most 12 hours after signing in)."""
+    token, expires_in = renew_platform_token(user, user.token_claims)  # type: ignore[attr-defined]
     return PlatformTokenOut(access_token=token, expires_in=expires_in)
 
 
@@ -226,8 +234,6 @@ def create_parish(
     body: ParishCreate, session: MasterSession, user: SuperAdmin, request: Request
 ) -> ParishOut:
     """Register a parish and provision its dedicated database (migrate + seed)."""
-    if body.admin_username and not body.admin_email:
-        raise ValidationFailed(details=[{"field": "admin_email", "message": "Required with admin_username"}])
     reg = ParishRegistration(
         **body.model_dump(
             exclude={"address_line2", "country", "admin_username", "admin_full_name", "admin_email"}
@@ -249,17 +255,21 @@ def create_parish(
         tenant = provision_parish(parish.code)
     finally:
         session.expire_all()
-    if body.admin_username and body.admin_email:
+    temp: str | None = None
+    if body.admin_username:
+        # With an email the administrator receives a "set your password" link; without one a temporary
+        # password is returned once, for the super admin to hand over.
         with tenant_session_scope(tenant) as tsession:
-            create_initial_admin(
+            _, temp = create_initial_admin(
                 tsession,
                 tenant,
                 username=body.admin_username,
                 full_name=body.admin_full_name or "Parish Administrator",
-                email=str(body.admin_email),
+                email=str(body.admin_email) if body.admin_email else None,
             )
     out = _parish_out(_get_parish(session, parish.public_id, user))
     out.admin_username = body.admin_username.lower() if body.admin_username else None
+    out.admin_temporary_password = temp
     return out
 
 

@@ -217,7 +217,10 @@
     "CREATED": "Started",
     "PROCESSING": "Processing",
     "FAILED": "Failed",
-    "REFUNDED": "Refunded"
+    "REFUNDED": "Refunded",
+    "ENDED": "Ended",
+    "TRIAL": "Trial",
+    "PROVISIONING": "Provisioning"
   },
   "errors": {
     "INVALID_CREDENTIALS": "Incorrect username or password.",
@@ -1513,5 +1516,156 @@
     "toFamilyAnbiyam": "Credit the giving family's Anbiyam (portal only)",
     "creditOrganisation": "Credit an organisation (optional)",
     "offerPublic": "Offer on the public donation page"
+  },
+  "platform": {
+    "title": "ParishSphere Console",
+    "superAdmin": "Super admin",
+    "loginSubtitle": "Platform administration for all parishes",
+    "loginHint": "Platform accounts are separate from parish logins. Create one with: ps-admin create-superadmin",
+    "sessionEnded": "Your console session ended. Please sign in again.",
+    "notSuperAdmin": "This console needs a super admin account.",
+    "nav": {
+      "overview": "Overview",
+      "parishes": "Parishes",
+      "dioceses": "Dioceses",
+      "support": "Support sessions"
+    },
+    "overview": {
+      "title": "Overview",
+      "subtitle": "All parishes on this installation",
+      "parishes": "Parishes",
+      "activeHint": "{{active}} active · {{trial}} on trial",
+      "suspended": "Suspended",
+      "archivedHint": "{{count}} archived",
+      "dioceses": "Dioceses",
+      "support": "Live support sessions"
+    },
+    "parishes": {
+      "title": "Parishes",
+      "subtitle": "Register new parishes, enable or suspend them, help their administrators",
+      "empty": "No parishes yet"
+    },
+    "diocese": "Diocese",
+    "bishop": "Bishop",
+    "state": "State",
+    "newDiocese": "New diocese",
+    "diocesesSubtitle": "Every parish belongs to a diocese",
+    "dioceseCreated": "Diocese created",
+    "parish": {
+      "label": "Parish",
+      "new": "New parish",
+      "name": "Parish name",
+      "code": "Code",
+      "codeHint": "Letters and digits, e.g. STPAUL",
+      "subdomain": "Subdomain",
+      "subdomainHint": "Address: {{address}}",
+      "city": "City",
+      "firstAdmin": "First parish administrator",
+      "adminNameDefault": "Parish Administrator",
+      "adminEmailHint": "With an email, a “set your password” link is sent. Without one, you get a temporary password to hand over.",
+      "create": "Create parish",
+      "provisioning": "Creating the parish database… this takes a few seconds.",
+      "createdTitle": "{{parish}} is ready",
+      "details": "Parish",
+      "visit": "Parish site",
+      "schema": "Database version",
+      "changeStatus": "Change status",
+      "statusChanged": "Parish is now {{status}}",
+      "reprovision": "Retry provisioning",
+      "reprovisionHint": "Run the database setup for this parish again. It is safe to repeat.",
+      "reprovisioned": "Provisioning finished",
+      "to": {
+        "ACTIVE": "Activate",
+        "TRIAL": "Set to trial",
+        "SUSPENDED": "Suspend",
+        "ARCHIVED": "Archive"
+      },
+      "confirm": {
+        "ACTIVE": "The parish and its users can sign in and work normally.",
+        "TRIAL": "The parish works normally and is marked as on trial.",
+        "SUSPENDED": "Nobody in this parish can sign in or use the system until it is activated again. No data is deleted.",
+        "ARCHIVED": "The parish is closed and nobody can sign in. No data is deleted; it can be activated again."
+      }
+    },
+    "stats": {
+      "title": "At a glance",
+      "families": "Families",
+      "members": "Members",
+      "staff": "Staff users",
+      "portal": "Family portal logins",
+      "lastLogin": "Last staff sign-in",
+      "notReady": "The parish database is not ready yet."
+    },
+    "admins": {
+      "title": "Parish administrators",
+      "subtitle": "Help an administrator who is locked out or forgot their password",
+      "add": "Add administrator",
+      "none": "This parish has no active administrator. Add one.",
+      "sendLink": "Email reset link",
+      "tempPassword": "Temporary password",
+      "reset": "Reset",
+      "resetTitle": "Reset the password of {{name}}?",
+      "resetEmail": "A reset link is emailed to {{email}}. The account is unlocked.",
+      "resetTemporary": "A new temporary password is set and shown once. The administrator is signed out everywhere and must change it at sign-in.",
+      "tempTitle": "Temporary password",
+      "addedTitle": "Administrator added",
+      "invited": "Administrator added. A “set your password” link was emailed to {{email}}."
+    },
+    "secret": {
+      "once": "This is shown only once. Give it to the administrator now.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "change": "They must choose their own password the first time they sign in.",
+      "done": "Done"
+    },
+    "support": {
+      "title": "Support sessions",
+      "subtitle": "Every time a super admin worked inside a parish, and why",
+      "recent": "Recent support sessions",
+      "openParish": "Open as administrator",
+      "openTitle": "Open {{parish}}",
+      "explain": "You will work inside this parish with Parish Administrator rights for a limited time. The parish sees your name in its audit log next to everything you do, and you can end the session at any time.",
+      "reason": "Reason",
+      "reasonPlaceholder": "E.g. Office asked for help setting up finance accounts",
+      "reasonHint": "Recorded in the parish audit log.",
+      "duration": "Duration",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "start": "Start support session",
+      "ready": "Support access is ready until {{time}}.",
+      "linkHint": "Open the link within two minutes. It works once, in this browser.",
+      "open": "Open {{parish}}",
+      "by": "By",
+      "started": "Started",
+      "endsAt": "Ends / ended",
+      "end": "End now",
+      "endTitle": "End this support session?",
+      "endMessage": "The session in {{parish}} is signed out immediately.",
+      "ended": "Support session ended",
+      "none": "No support sessions yet",
+      "noneHint": "Use “Open as administrator” on a parish to start one.",
+      "notActive": "Only active or trial parishes can be opened."
+    },
+    "audit": {
+      "title": "Platform activity",
+      "subtitle": "What platform admins did for this parish",
+      "actions": {
+        "CREATE": "Parish registered",
+        "PROVISION": "Provisioning re-run",
+        "STATUS_CHANGE": "Status changed",
+        "ADMIN_ADDED": "Administrator added",
+        "ADMIN_PASSWORD_RESET": "Administrator password reset",
+        "SUPPORT_ACCESS_GRANTED": "Support access started",
+        "SUPPORT_ACCESS_ENDED": "Support access ended"
+      }
+    }
+  },
+  "support": {
+    "title": "Platform support",
+    "signingIn": "Signing you in to this parish…",
+    "noCode": "This support link is incomplete. Open the parish again from the console.",
+    "toLogin": "Go to sign-in",
+    "banner": "Platform support session: {{name}}. Everything you do is recorded in this parish's audit log. Ends {{time}}.",
+    "end": "End session"
   }
 }

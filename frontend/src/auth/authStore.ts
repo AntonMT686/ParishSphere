@@ -21,6 +21,8 @@ interface AuthState {
   lastRefreshAt: number;
   bootstrap: () => Promise<void>;
   login: (username: string, password: string) => Promise<Me>;
+  /** Take over a session started elsewhere (platform support sign-in). */
+  adopt: (t: TokenOut) => void;
   logout: (reason?: EndReason, opts?: { everywhere?: boolean; broadcast?: boolean }) => Promise<void>;
   refresh: () => Promise<void>;
   reloadMe: () => Promise<void>;
@@ -70,6 +72,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     return data.user;
   },
 
+  adopt: (t) => set(fromToken(t)),
+
   refresh: async () => {
     await refreshSession();
   },
@@ -110,6 +114,11 @@ channel?.addEventListener('message', (ev: MessageEvent<{ type: string; reason?: 
 });
 
 /* ------------------------------------------------------------------ permission helpers */
+/** Accounts that use the administration screens (parish staff and platform support sessions). */
+export function isStaffAccount(user: Pick<Me, 'account_type'> | null | undefined): boolean {
+  return user?.account_type === 'STAFF' || user?.account_type === 'SUPPORT';
+}
+
 export function useCan(): (code: string | string[]) => boolean {
   const permissions = useAuthStore((s) => s.permissions);
   return (code) => (Array.isArray(code) ? code.some((c) => permissions.has(c)) : permissions.has(code));

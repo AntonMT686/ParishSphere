@@ -3,7 +3,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import type { ReactNode } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { ForbiddenPage } from '@/features/ForbiddenPage';
-import { useAuthStore, useCan } from './authStore';
+import { isStaffAccount, useAuthStore, useCan } from './authStore';
 
 export function LoadingScreen() {
   return (
@@ -32,7 +32,7 @@ export function RequireAuth() {
     return <Navigate to="/change-password" replace />;
   }
   // Family accounts live in the member portal; links to notices from notifications open there too.
-  if (user && user.account_type !== 'STAFF' && !location.pathname.startsWith('/portal') && location.pathname !== '/change-password') {
+  if (user && !isStaffAccount(user) && !location.pathname.startsWith('/portal') && location.pathname !== '/change-password') {
     const notice = location.pathname.match(/^\/notices\/([0-9A-Z]{26})$/);
     return <Navigate to={notice ? `/portal/notices/${notice[1]}` : '/portal'} replace />;
   }

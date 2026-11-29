@@ -55,6 +55,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/platform/auth/renew": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Platform Renew
+         * @description Exchange a still-valid console token for a fresh one (at most 12 hours after signing in).
+         */
+        post: operations["platform_renew_api_v1_platform_auth_renew_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/platform/auth/me": {
         parameters: {
             query?: never;
@@ -183,6 +203,146 @@ export interface paths {
         patch: operations["update_parish_status_api_v1_platform_parishes__parish_id__status_patch"];
         trace?: never;
     };
+    "/api/v1/platform/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Overview */
+        get: operations["overview_api_v1_platform_overview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/parishes/{parish_id}/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Parish Stats */
+        get: operations["parish_stats_api_v1_platform_parishes__parish_id__stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/parishes/{parish_id}/admins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Admins */
+        get: operations["list_admins_api_v1_platform_parishes__parish_id__admins_get"];
+        put?: never;
+        /** Add Admin */
+        post: operations["add_admin_api_v1_platform_parishes__parish_id__admins_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/parishes/{parish_id}/admins/{admin_id}/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reset Admin Password
+         * @description Help a parish administrator who is locked out. Only administrators can be reset from here.
+         */
+        post: operations["reset_admin_password_api_v1_platform_parishes__parish_id__admins__admin_id__reset_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/parishes/{parish_id}/support": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Support */
+        post: operations["start_support_api_v1_platform_parishes__parish_id__support_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/support": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Support */
+        get: operations["list_support_api_v1_platform_support_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/support/{grant_id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End Support */
+        post: operations["end_support_api_v1_platform_support__grant_id__end_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/platform/parishes/{parish_id}/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Parish Audit */
+        get: operations["parish_audit_api_v1_platform_parishes__parish_id__audit_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tenant/branding": {
         parameters: {
             query?: never;
@@ -231,6 +391,26 @@ export interface paths {
         put?: never;
         /** Login */
         post: operations["login_api_v1_auth_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/support/exchange": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Support Exchange
+         * @description Start a platform support session from the one-time code the console handed out.
+         */
+        post: operations["support_exchange_api_v1_auth_support_exchange_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3800,6 +3980,15 @@ export interface components {
             /** Participants */
             participants?: components["schemas"]["ParticipantIn"][];
         };
+        /** AdminCreatedOut */
+        AdminCreatedOut: {
+            admin: components["schemas"]["ParishAdminOut"];
+            /**
+             * Temporary Password
+             * @description Shown once when no email was given; the admin must change it at sign-in
+             */
+            temporary_password?: string | null;
+        };
         /** AgendaIn */
         AgendaIn: {
             /** Title */
@@ -5374,6 +5563,8 @@ export interface components {
              * @default STAFF
              */
             account_type: string;
+            /** Support Ends At */
+            support_ends_at?: string | null;
             /**
              * Roles
              * @default []
@@ -5993,6 +6184,19 @@ export interface components {
              */
             created_at: string;
         };
+        /** OverviewOut */
+        OverviewOut: {
+            /** Dioceses */
+            dioceses: number;
+            /** Parishes */
+            parishes: number;
+            /** By Status */
+            by_status: {
+                [key: string]: number;
+            };
+            /** Active Support Sessions */
+            active_support_sessions: number;
+        };
         /** Page[ActionItemOut] */
         Page_ActionItemOut_: {
             /** Items */
@@ -6259,6 +6463,34 @@ export interface components {
             /** Default */
             default?: string | null;
         };
+        /** ParishAdminCreate */
+        ParishAdminCreate: {
+            /** Username */
+            username: string;
+            /** Full Name */
+            full_name: string;
+            /** Email */
+            email?: string | null;
+        };
+        /** ParishAdminOut */
+        ParishAdminOut: {
+            /** Id */
+            id: string;
+            /** Username */
+            username: string;
+            /** Full Name */
+            full_name: string;
+            /** Email */
+            email: string | null;
+            /** Is Active */
+            is_active: boolean;
+            /** Locked */
+            locked: boolean;
+            /** Must Change Password */
+            must_change_password: boolean;
+            /** Last Login At */
+            last_login_at: string | null;
+        };
         /** ParishCreate */
         ParishCreate: {
             /** Address Line1 */
@@ -6343,6 +6575,21 @@ export interface components {
             created_at: string;
             /** Admin Username */
             admin_username?: string | null;
+            /** Admin Temporary Password */
+            admin_temporary_password?: string | null;
+        };
+        /** ParishStatsOut */
+        ParishStatsOut: {
+            /** Families */
+            families: number;
+            /** Members */
+            members: number;
+            /** Staff Users */
+            staff_users: number;
+            /** Portal Accounts */
+            portal_accounts: number;
+            /** Last Staff Login At */
+            last_staff_login_at: string | null;
         };
         /** ParishStatusUpdate */
         ParishStatusUpdate: {
@@ -6368,6 +6615,20 @@ export interface components {
             name: string;
             /** Role */
             role: string | null;
+        };
+        /** PasswordResetIn */
+        PasswordResetIn: {
+            /** Method */
+            method: string;
+        };
+        /** PasswordResetOut */
+        PasswordResetOut: {
+            /** Method */
+            method: string;
+            /** Temporary Password */
+            temporary_password?: string | null;
+            /** Message */
+            message: string;
         };
         /** PeriodListOut */
         PeriodListOut: {
@@ -6455,6 +6716,26 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /** PlatformAuditOut */
+        PlatformAuditOut: {
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Action */
+            action: string;
+            /** Actor */
+            actor: string | null;
+            /** Entity Type */
+            entity_type: string | null;
+            /** Ip */
+            ip: string | null;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            } | null;
         };
         /** PlatformLoginIn */
         PlatformLoginIn: {
@@ -7881,6 +8162,68 @@ export interface components {
             /** Last Released */
             last_released: string | null;
         };
+        /** SupportExchangeIn */
+        SupportExchangeIn: {
+            /** Code */
+            code: string;
+        };
+        /** SupportGrantIn */
+        SupportGrantIn: {
+            /** Reason */
+            reason: string;
+            /**
+             * Minutes
+             * @default 60
+             */
+            minutes: number;
+        };
+        /** SupportGrantOut */
+        SupportGrantOut: {
+            /** Id */
+            id: string;
+            /** Parish Id */
+            parish_id: string;
+            /** Parish Code */
+            parish_code: string;
+            /** Parish Name */
+            parish_name: string;
+            /** Platform User */
+            platform_user: string;
+            /** Reason */
+            reason: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Used At */
+            used_at: string | null;
+            /** Ended At */
+            ended_at: string | null;
+            /** Ended Reason */
+            ended_reason: string | null;
+            /** State */
+            state: string;
+        };
+        /** SupportStartOut */
+        SupportStartOut: {
+            grant: components["schemas"]["SupportGrantOut"];
+            /**
+             * Code
+             * @description One-time code, valid for two minutes
+             */
+            code: string;
+            /**
+             * Url
+             * @description Parish address that signs the super admin in
+             */
+            url: string;
+        };
         /** TaskBrief */
         TaskBrief: {
             /** Id */
@@ -8527,6 +8870,26 @@ export interface operations {
             };
         };
     };
+    platform_renew_api_v1_platform_auth_renew_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformTokenOut"];
+                };
+            };
+        };
+    };
     platform_me_api_v1_platform_auth_me_get: {
         parameters: {
             query?: never;
@@ -8850,6 +9213,291 @@ export interface operations {
             };
         };
     };
+    overview_api_v1_platform_overview_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverviewOut"];
+                };
+            };
+        };
+    };
+    parish_stats_api_v1_platform_parishes__parish_id__stats_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                parish_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParishStatsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_admins_api_v1_platform_parishes__parish_id__admins_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                parish_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ParishAdminOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_admin_api_v1_platform_parishes__parish_id__admins_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                parish_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ParishAdminCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCreatedOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_admin_password_api_v1_platform_parishes__parish_id__admins__admin_id__reset_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                parish_id: string;
+                admin_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordResetIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PasswordResetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_support_api_v1_platform_parishes__parish_id__support_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                parish_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportGrantIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportStartOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_support_api_v1_platform_support_get: {
+        parameters: {
+            query?: {
+                /** @description Parish public id */
+                parish?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportGrantOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    end_support_api_v1_platform_support__grant_id__end_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grant_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportGrantOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    parish_audit_api_v1_platform_parishes__parish_id__audit_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                parish_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformAuditOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     tenant_branding_api_v1_tenant_branding_get: {
         parameters: {
             query?: never;
@@ -8900,6 +9548,39 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["LoginIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthTokenOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    support_exchange_api_v1_auth_support_exchange_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportExchangeIn"];
             };
         };
         responses: {

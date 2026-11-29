@@ -23,7 +23,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.base import BigIntPK, IdMixin, MasterBase, StandardMixin, TimestampMixin, utcnow
+from app.db.base import BigIntPK, IdMixin, MasterBase, PublicIdMixin, StandardMixin, TimestampMixin, utcnow
 
 
 class DioceseStatus(StrEnum):
@@ -183,6 +183,33 @@ class PlatformAuditLog(IdMixin, MasterBase):
     old_values: Mapped[dict[str, Any] | None] = mapped_column(JSON)
     new_values: Mapped[dict[str, Any] | None] = mapped_column(JSON)
     remarks: Mapped[str | None] = mapped_column(Text)
+
+
+class SupportGrant(IdMixin, PublicIdMixin, MasterBase):
+    """Time-limited, audited access of a platform super admin to one parish (support sessions).
+
+    The console creates a grant with a one-time code (stored hashed, valid for two minutes). The parish
+    site exchanges the code for an ordinary parish session that ends at ``expires_at`` at the latest.
+    """
+
+    __tablename__ = "support_grants"
+
+    platform_user_id: Mapped[int] = mapped_column(ForeignKey("platform_users.id"), nullable=False, index=True)
+    parish_id: Mapped[int] = mapped_column(ForeignKey("parishes.id"), nullable=False, index=True)
+    reason: Mapped[str] = mapped_column(String(500), nullable=False)
+    code_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    code_expires_at: Mapped[datetime] = mapped_column(DateTime(), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(), nullable=False, default=utcnow)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(), nullable=False)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime())
+    used_ip: Mapped[str | None] = mapped_column(String(45))
+    # Public id of the parish ``user_sessions`` row the code was exchanged for.
+    tenant_session_id: Mapped[str | None] = mapped_column(String(26))
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime())
+    ended_reason: Mapped[str | None] = mapped_column(String(30))
+
+    platform_user: Mapped[PlatformUser] = relationship()
+    parish: Mapped[Parish] = relationship()
 
 
 class GlobalSetting(MasterBase):
