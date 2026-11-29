@@ -72,7 +72,8 @@
     "changeDone": "Password changed. Other devices have been signed out.",
     "revoked": "You were signed out. Please sign in again.",
     "missingToken": "This link is incomplete. Request a new reset link.",
-    "familyHint": "Families: sign in with your Family ID (e.g. FAM000123)"
+    "familyHint": "Families: sign in with your Family ID (e.g. FAM000123)",
+    "platformConsole": "Platform administrator? Sign in to the console"
   },
   "dashboard": {
     "greeting": "Welcome to {{parish}}",

@@ -89,6 +89,11 @@ export function LoginPage() {
           <Link component={RouterLink} to="/donate" textAlign="center" variant="body2">
             {t('donate.linkFromLogin')}
           </Link>
+          {needsParishCode && (
+            <Link component={RouterLink} to="/platform/login" textAlign="center" variant="body2">
+              {t('auth.platformConsole')}
+            </Link>
+          )}
         </Stack>
       </Box>
     </AuthCard>
