@@ -27,5 +27,6 @@
 | 21 | [Installation & Operations](21-installation.md) | Laptop demo, demo users & story, server install (Docker, TLS, first parish), upgrades, backups/restore, security checklist, troubleshooting, e2e |
 | 22 | [Member Portal](22-member-portal.md) | Family ID logins (portal-only), what families see, configurable visibility, correction requests approved before records change |
 | 23 | [Online Donations](23-online-donations.md) | Razorpay + test gateway, verified payments, webhooks, ledger posting, refunds, receipts, purposes, settings |
+| 24 | [Super Admin Console & Support Access](24-platform-console.md) | Console at /platform: parishes, dioceses, status, admin password help; time-limited, audited support sessions inside a parish |
 
 Living documents: update them in the same PR as the code that changes the behaviour they describe.

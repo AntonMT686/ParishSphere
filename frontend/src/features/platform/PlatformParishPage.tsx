@@ -231,16 +231,14 @@ function AdminsCard({ parish }: { parish: Parish }) {
           <List disablePadding>
             {(data ?? []).map((a) => (
               <ListItem key={a.id} divider disableGutters
-                secondaryAction={
-                  <Stack direction="row" spacing={1}>
-                    {a.email && <Button size="small" onClick={() => void reset(a, 'EMAIL')}>{t('platform.admins.sendLink')}</Button>}
-                    <Button size="small" onClick={() => void reset(a, 'TEMPORARY')}>{t('platform.admins.tempPassword')}</Button>
-                  </Stack>
-                }
-                sx={{ pr: { xs: 0, sm: 34 }, flexWrap: 'wrap' }}>
+                sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: { xs: 'flex-start', sm: 'center' }, gap: 1 }}>
                 <ListItemText
                   primary={<Stack direction="row" spacing={1} alignItems="center"><span>{a.full_name}</span>{a.locked && <LockIcon fontSize="small" color="warning" titleAccess={t('users.locked')} />}{!a.is_active && <StatusBadge status="INACTIVE" />}</Stack>}
                   secondary={`${a.username}${a.email ? ` · ${a.email}` : ''} · ${t('common.lastLogin')}: ${a.last_login_at ? formatDateTime(a.last_login_at) : t('common.never')}`} />
+                <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
+                  {a.email && <Button size="small" onClick={() => void reset(a, 'EMAIL')}>{t('platform.admins.sendLink')}</Button>}
+                  <Button size="small" onClick={() => void reset(a, 'TEMPORARY')}>{t('platform.admins.tempPassword')}</Button>
+                </Stack>
               </ListItem>
             ))}
           </List>

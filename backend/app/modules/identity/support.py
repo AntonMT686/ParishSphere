@@ -4,7 +4,7 @@ The platform console creates a :class:`~app.master.models.SupportGrant` with a o
 site exchanges the code (``POST /auth/support/exchange``) for an ordinary parish session:
 
 * the session belongs to a dedicated account per platform user (``account_type = SUPPORT``, username
-  ``support-<platform id>``, shown as "<name> (platform support)"), so every change appears in the
+  ``support.<email name>.<id>``, shown as "<name> (platform support)"), so every change appears in the
   parish's own audit log under that name;
 * the account holds the Parish Administrator role but has no usable password, is never offered as a
   reviewer or approver, and never counts as the parish's "last administrator";
@@ -13,6 +13,7 @@ site exchanges the code (``POST /auth/support/exchange``) for an ordinary parish
 
 from __future__ import annotations
 
+import re
 from datetime import timedelta
 
 from fastapi import Request
@@ -46,7 +47,9 @@ def new_code() -> tuple[str, str]:
 
 
 def support_username(platform_user: PlatformUser) -> str:
-    return f"support-{platform_user.public_id.lower()}"
+    """Readable in the parish audit log, unique per platform user: ``support.<email name>.<4 id chars>``."""
+    local = re.sub(r"[^a-z0-9]+", "-", platform_user.email.split("@")[0].lower()).strip("-")[:20] or "admin"
+    return f"support.{local}.{platform_user.public_id[-4:].lower()}"
 
 
 def _support_user(db: Session, platform_user: PlatformUser) -> User:

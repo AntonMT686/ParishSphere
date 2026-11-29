@@ -46,6 +46,7 @@ Every demo user's password is `ChangeMe-Now1`, or the value given with `--passwo
 | `thomas` | Parishioner | Own family, donations, notices, events |
 | `FAM000002` | Member portal (Fernando family) — can also give online (test gateway) | The family portal: home, family, notices, donations with receipts, correction requests |
 | `admin` | Parish Administrator | Users, roles, workflows, settings, audit log |
+| `admin@parishsphere.org` | Super admin (console at `/platform`, e.g. http://parishsphere.localhost/platform) | All parishes: create, suspend, help administrators, open a parish as administrator |
 
 **The demo story (about 10 minutes):**
 1. Sign in as `frjoseph` and look at the dashboard.
@@ -139,6 +140,8 @@ The parish administrator receives a link by email to set their password. They th
 5. review **Workflows**.
 
 For a UAT or sales demo on the server (never on a live parish): `make prod-seed-demo`.
+
+**Super admin console:** further parishes can also be created, suspended and supported from `https://example.org/platform`, signed in with the super admin account. See [24 — Super Admin Console](24-platform-console.md).
 
 **Online donations:** connect the parish's own Razorpay account under Finance → Online donations → Settings. Steps in [23 — Online Donations](23-online-donations.md#connecting-razorpay). The test gateway is refused in production.
 

@@ -136,7 +136,8 @@ def test_support_session_is_single_use_scoped_audited_and_ends(client: TestClien
     th = {**HOST, **auth(body["access_token"])}
     users = client.get("/api/v1/users", headers=th)
     assert users.status_code == 200
-    assert all(not u["username"].startswith("support-") for u in users.json()["items"])
+    assert me["username"].startswith("support.root.")
+    assert all(not u["username"].startswith("support.") for u in users.json()["items"])
     logs = client.get("/api/v1/audit-logs?action=SUPPORT_SESSION_START", headers=th).json()["items"]
     assert logs and "Help with the finance setup" in logs[0]["remarks"]
     # Never counts as an administrator, and cannot sign in with a password.
