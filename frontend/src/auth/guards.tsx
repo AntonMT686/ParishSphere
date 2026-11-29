@@ -31,6 +31,11 @@ export function RequireAuth() {
   if (user?.must_change_password && location.pathname !== '/change-password') {
     return <Navigate to="/change-password" replace />;
   }
+  // Family accounts live in the member portal; links to notices from notifications open there too.
+  if (user && user.account_type !== 'STAFF' && !location.pathname.startsWith('/portal') && location.pathname !== '/change-password') {
+    const notice = location.pathname.match(/^\/notices\/([0-9A-Z]{26})$/);
+    return <Navigate to={notice ? `/portal/notices/${notice[1]}` : '/portal'} replace />;
+  }
   return <Outlet />;
 }
 

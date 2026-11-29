@@ -96,6 +96,8 @@ class PortalMember(BaseModel):
     id: str
     code: str
     name: str
+    first_name: str
+    last_name: str | None
     name_local: str | None
     gender: str
     relationship: str
@@ -247,6 +249,8 @@ def _member_out(m: Member, head_id: int | None, s: PortalSettings) -> PortalMemb
         id=m.public_id,
         code=m.code,
         name=m.full_name,
+        first_name=m.first_name,
+        last_name=m.last_name,
         name_local=m.name_local,
         gender=m.gender,
         relationship=m.relationship_to_head,

@@ -72,7 +72,7 @@ export function LoginPage() {
               slotProps={{ htmlInput: { style: { textTransform: 'uppercase' } } }}
             />
           )}
-          <FormTextField control={control} name="username" label={t('auth.username')} autoComplete="username" autoFocus />
+          <FormTextField control={control} name="username" label={t('auth.username')} autoComplete="username" autoFocus helperText={t('auth.familyHint')} />
           <FormTextField
             control={control}
             name="password"

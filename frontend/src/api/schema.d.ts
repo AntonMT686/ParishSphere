@@ -6225,6 +6225,10 @@ export interface components {
             code: string;
             /** Name */
             name: string;
+            /** First Name */
+            first_name: string;
+            /** Last Name */
+            last_name: string | null;
             /** Name Local */
             name_local: string | null;
             /** Gender */

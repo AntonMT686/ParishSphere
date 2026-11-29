@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '@/api/client';
 import type { ParishProfile } from '@/api/types';
 import { useCan } from '@/auth/authStore';
+import { PortalSettingsCard } from '@/features/portal/staff/PortalSettingsCard';
 import { PageHeader, useFeedback } from '@/design-system';
 import { CURRENCIES, parishKeys, TIMEZONES, useParishProfile } from './api';
 
@@ -162,6 +163,7 @@ export function ParishSettingsPage() {
               </Stack>
             </CardContent>
           </Card>
+          <PortalSettingsCard editable={editable} />
         </Grid>
       </Grid>
     </>

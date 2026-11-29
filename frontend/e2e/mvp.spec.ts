@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { approveAll, pick, signIn } from './helpers';
+import { approveAll, PASSWORD, pick, signIn } from './helpers';
 
 /**
  * The MVP demo journey (docs/09-roadmap-and-testing.md §3) on the demo parish created by
@@ -159,6 +159,34 @@ test('Global search and report export', async () => {
   await priest.getByRole('button', { name: 'Export' }).click();
   const [xlsx] = await Promise.all([priest.waitForEvent('download'), priest.getByRole('menuitem', { name: 'Excel (.xlsx)' }).click()]);
   expect(xlsx.suggestedFilename()).toMatch(/\.xlsx$/);
+});
+
+test('A family signs in to the member portal and its correction is approved', async ({ browser }) => {
+  const fam = await (await browser.newContext()).newPage();
+  await fam.goto('/login');
+  await fam.getByLabel('Username or email').fill('FAM000002');
+  await fam.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await fam.getByRole('button', { name: 'Sign in' }).click();
+  await expect(fam.getByRole('heading', { name: 'Welcome, Fernando family' })).toBeVisible();
+  await expect(fam).toHaveURL(/\/portal$/);
+  await expect(fam.getByRole('article').first()).toBeVisible(); // parish notices
+  await fam.goto('/families');
+  await expect(fam).toHaveURL(/\/portal$/); // administration screens are closed to family accounts
+  await fam.goto('/portal/family');
+  const head = fam.getByRole('article', { name: /^Thomas Fernando/ });
+  await head.getByRole('button', { name: /Correct details of Thomas Fernando/ }).click();
+  const d = fam.getByRole('dialog');
+  await d.getByLabel('Occupation').fill(`Headmaster ${stamp}`);
+  await d.getByRole('button', { name: 'Send request' }).click();
+  await expect(fam.getByText('Request sent to the parish office')).toBeVisible();
+  const mary = await signIn(browser, 'mary');
+  for (let i = 0; i < 3 && (await approveIfWaiting(mary, /Fernando \(FAM000002\)/)); i++);
+  await fam.goto('/portal/requests');
+  await expect(fam.getByRole('article').filter({ hasText: 'Thomas Fernando' }).getByText('Approved')).toBeVisible();
+  await fam.goto('/portal/family');
+  await expect(fam.getByText(`Headmaster ${stamp}`)).toBeVisible(); // the official record now shows it
+  await fam.goto('/portal/donations');
+  await expect(fam.getByRole('list', { name: 'Donations' })).toBeVisible();
 });
 
 test('Audit log shows the journey', async ({ browser }) => {

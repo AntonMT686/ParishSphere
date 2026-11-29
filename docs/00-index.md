@@ -25,5 +25,6 @@
 | 19 | [Role Dashboards](19-dashboards.md) | Permission-driven dashboard sections, scoped figures, charts, member view |
 | 20 | [Search, Reports & Audit](20-search-reports-audit.md) | Scoped global search, 21 MVP reports with CSV/Excel/PDF export, audit viewer filters |
 | 21 | [Installation & Operations](21-installation.md) | Laptop demo, demo users & story, server install (Docker, TLS, first parish), upgrades, backups/restore, security checklist, troubleshooting, e2e |
+| 22 | [Member Portal](22-member-portal.md) | Family ID logins (portal-only), what families see, configurable visibility, correction requests approved before records change |
 
 Living documents: update them in the same PR as the code that changes the behaviour they describe.

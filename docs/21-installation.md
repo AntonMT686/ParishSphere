@@ -44,6 +44,7 @@ Every demo user's password is `ChangeMe-Now1`, or the value given with `--passwo
 | `jerome` | Youth Society President | Reviews the society's activities |
 | `kevin` | Youth Society Secretary | Records society activities and meetings |
 | `thomas` | Parishioner | Own family, donations, notices, events |
+| `FAM000002` | Member portal (Fernando family) | The family portal: home, family, notices, donations with receipts, correction requests |
 | `admin` | Parish Administrator | Users, roles, workflows, settings, audit log |
 
 **The demo story (about 10 minutes):**

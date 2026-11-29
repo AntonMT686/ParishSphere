@@ -14,7 +14,7 @@
 | Lockout | 5 failed attempts per username → 15 min lock; per-IP throttling via rate limiter; all failures audited |
 | Password reset | Single-use token (hashed), 30 min expiry, generic response (no user enumeration), all sessions revoked on reset |
 | Platform users | Separate table and login (`/api/v1/platform/auth/*`), `typ=platform` tokens; cannot access tenant routes |
-| Family portal (phase 2) | Family code + password/PIN (OTP pluggable), `typ=family` token restricted to portal routes |
+| Family portal (T17) | Family code + password (same hashing, lockout, idle timeout and reset as staff; OTP pluggable later). `users.account_type = FAMILY`: the API refuses these accounts outside `/portal/*`, `/auth/*`, notifications and file downloads (`PORTAL_ONLY`) – see [22](22-member-portal.md) |
 
 ## 2. Session & idle timeout (30 minutes)
 

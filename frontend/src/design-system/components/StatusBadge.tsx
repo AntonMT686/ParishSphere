@@ -19,6 +19,7 @@ const STATUS_TONE: Record<string, Tone> = {
   TRIAL: 'info',
   PENDING: 'warning',
   REWORK: 'warning',
+  RETURNED: 'warning',
   OVERDUE: 'warning',
   PROVISIONING: 'warning',
   REJECTED: 'error',

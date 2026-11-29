@@ -24434,6 +24434,21 @@
             "type": "string",
             "title": "Name"
           },
+          "first_name": {
+            "type": "string",
+            "title": "First Name"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Name"
+          },
           "name_local": {
             "anyOf": [
               {
@@ -24551,6 +24566,8 @@
           "id",
           "code",
           "name",
+          "first_name",
+          "last_name",
           "name_local",
           "gender",
           "relationship",

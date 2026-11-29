@@ -41,7 +41,8 @@
     "settings": "Parish Settings",
     "audit": "Audit Log",
     "notifications": "Notifications",
-    "profile": "My profile"
+    "profile": "My profile",
+    "portalRequests": "Portal requests"
   },
   "auth": {
     "signIn": "Sign in",
@@ -69,7 +70,8 @@
     "currentPassword": "Current password",
     "changeDone": "Password changed. Other devices have been signed out.",
     "revoked": "You were signed out. Please sign in again.",
-    "missingToken": "This link is incomplete. Request a new reset link."
+    "missingToken": "This link is incomplete. Request a new reset link.",
+    "familyHint": "Families: sign in with your Family ID (e.g. FAM000123)"
   },
   "dashboard": {
     "greeting": "Welcome to {{parish}}",
@@ -208,7 +210,8 @@
     "VOID": "Void",
     "LIVE": "On the board",
     "EXPIRED": "Expired",
-    "ARCHIVED": "Archived"
+    "ARCHIVED": "Archived",
+    "WITHDRAWN": "Withdrawn"
   },
   "errors": {
     "INVALID_CREDENTIALS": "Incorrect username or password.",
@@ -551,7 +554,8 @@
       "MERGED_INTO": "Merged into another family",
       "MERGED_FROM": "Family merged in",
       "SPLIT": "New family split off",
-      "SPLIT_FROM": "Split from family"
+      "SPLIT_FROM": "Split from family",
+      "CORRECTED": "Corrected (portal request)"
     }
   },
   "parish": {
@@ -1265,6 +1269,135 @@
       "status": "Status",
       "sacrament": "Sacrament",
       "gender": "Gender"
+    }
+  },
+  "portal": {
+    "nav": {
+      "label": "Portal sections",
+      "home": "Home",
+      "family": "My family",
+      "notices": "Notices",
+      "donations": "Donations",
+      "requests": "Requests"
+    },
+    "familyLine": "{{name}} family · {{code}}",
+    "hello": "Welcome, {{name}} family",
+    "memberOf": "Member of {{anbiyam}}",
+    "noAnbiyam": "Not yet assigned to an Anbiyam",
+    "unavailable": "The member portal is not available right now. Please contact the parish office.",
+    "openRequests_one": "{{count}} correction request is waiting for the parish office.",
+    "openRequests_other": "{{count}} correction requests are waiting for the parish office.",
+    "view": "View",
+    "latestNotices": "Latest notices",
+    "noNotices": "No notices at the moment.",
+    "upcomingEvents": "Upcoming events",
+    "contact": "Contact the parish",
+    "publishedOn": "Published {{date}}",
+    "familyTitle": "The {{name}} family",
+    "familyId": "Family ID {{code}}",
+    "familyIdLabel": "Family ID",
+    "registeredOn": "registered {{date}}",
+    "correctFamily": "Correct family details",
+    "addMember": "Add a member",
+    "contactDetails": "Address & contact",
+    "address": "Address",
+    "meets": "Meets",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "memberships": "Societies & organisations",
+    "head": "Head of family",
+    "requestCorrection": "Request a correction",
+    "correctMember": "Correct details of {{name}}",
+    "sacrament": {
+      "baptism": "Baptism",
+      "communion": "First Holy Communion",
+      "confirmation": "Confirmation",
+      "marriage": "Marriage"
+    },
+    "kind": {
+      "UPDATE_FAMILY": "Correct family details",
+      "UPDATE_MEMBER": "Correct member details",
+      "ADD_MEMBER": "Add a family member",
+      "OTHER": "Something else"
+    },
+    "field": {
+      "phone": "Phone",
+      "email": "Email",
+      "address_line1": "Address",
+      "address_line2": "Address (line 2)",
+      "city": "City",
+      "state": "State",
+      "postal_code": "PIN code",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "name_local": "Name in Tamil",
+      "education": "Education",
+      "occupation": "Occupation",
+      "marital_status": "Marital status",
+      "date_of_birth": "Date of birth",
+      "gender": "Gender",
+      "relationship_to_head": "Relationship to head"
+    },
+    "requestHint": "The parish office checks every change. Your records are updated once the Parish Secretary approves it.",
+    "noteForOffice": "Note for the parish office (optional)",
+    "whatToCorrect": "What should be corrected?",
+    "sendRequest": "Send request",
+    "requestSent": "Request sent to the parish office",
+    "requestsIntro": "Corrections you asked for and the parish office's reply.",
+    "noRequests": "You have not sent any requests.",
+    "requestsOff": "This parish does not take correction requests through the portal. Please contact the parish office.",
+    "changes": "Requested changes",
+    "officeReply": "Parish office",
+    "withdraw": "Withdraw request",
+    "givenThisYear": "Given in {{fy}}",
+    "givenAll": "Given in total",
+    "receipt": "Receipt",
+    "receiptFor": "Download receipt {{code}}",
+    "donateSoon": "Online giving is coming soon. Until then, please give at the parish office or during Mass.",
+    "donationsOff": "Donation history is not shown in this parish's portal.",
+    "settings": {
+      "title": "Member portal",
+      "subtitle": "What families see when they sign in with their Family ID",
+      "enabled": "Families can sign in to the portal",
+      "show_member_dob": "Show members' dates of birth",
+      "show_member_contacts": "Show members' phone numbers and email",
+      "show_sacraments": "Show sacrament details",
+      "sacramentsHint": "Off by default: sacramental records are confidential.",
+      "show_donations": "Show donation history and receipts",
+      "allow_requests": "Families may request corrections",
+      "welcome": "Welcome message (English)",
+      "welcomeLocal": "Welcome message (Tamil)",
+      "save": "Save portal settings"
+    },
+    "staff": {
+      "title": "Member portal",
+      "none": "This family has no portal login yet.",
+      "loginWith": "Signs in with Family ID {{code}}",
+      "lastLogin": "Last signed in {{when}}",
+      "neverUsed": "Not used yet",
+      "enable": "Give portal access",
+      "reset": "Reset password",
+      "reenable": "Turn on again",
+      "disable": "Turn off portal access",
+      "disableConfirm": "The family will be signed out and cannot sign in until access is turned on again.",
+      "disabled": "Portal access turned off",
+      "slipTitle": "Portal login for the family",
+      "onlyOnce": "This password is shown only once. Print it or write it down for the family now.",
+      "slipFor": "Member portal login – {{name}} family",
+      "slipAddress": "Sign in at",
+      "tempPassword": "Temporary password",
+      "slipNote": "You will be asked to choose your own password the first time you sign in.",
+      "print": "Print",
+      "requestsTitle": "Portal requests",
+      "requestsSubtitle": "Corrections families asked for from the member portal",
+      "request": "Request",
+      "what": "What",
+      "received": "Received",
+      "noRequests": "No requests",
+      "notFound": "Request not found",
+      "compare": "Current record → requested value",
+      "familyNote": "Note from the family",
+      "applyHint": "Approving applies these changes to the family's records; rejecting or returning sends your comment to the family."
     }
   }
 }

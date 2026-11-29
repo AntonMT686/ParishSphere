@@ -11,6 +11,7 @@ import FamilyIcon from '@mui/icons-material/FamilyRestroomOutlined';
 import HistoryIcon from '@mui/icons-material/HistoryOutlined';
 import HubIcon from '@mui/icons-material/HubOutlined';
 import MenuBookIcon from '@mui/icons-material/MenuBookOutlined';
+import EditNoteIcon from '@mui/icons-material/EditNoteOutlined';
 import PeopleIcon from '@mui/icons-material/PeopleAltOutlined';
 import ReceiptIcon from '@mui/icons-material/ReceiptLongOutlined';
 import RouteIcon from '@mui/icons-material/AltRouteOutlined';
@@ -49,6 +50,7 @@ export const NAVIGATION: NavSection[] = [
     items: [
       { key: 'families', path: '/families', icon: <FamilyIcon />, permission: 'family.view' },
       { key: 'members', path: '/members', icon: <PeopleIcon />, permission: 'member.view' },
+      { key: 'portalRequests', path: '/portal-requests', icon: <EditNoteIcon />, permission: 'family.view' },
       { key: 'registers', path: '/registers', icon: <MenuBookIcon />, task: 'T21', permission: 'sacrament.view' },
     ],
   },

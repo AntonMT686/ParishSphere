@@ -18,7 +18,11 @@ export async function fetchFamilies(req: PageRequest, f: FamilyFilters): Promise
   return (await api.get<Page<FamilyListItem>>('/families', { params: clean({ ...req, ...f }) })).data;
 }
 export function useFamily(id: string) {
-  return useQuery({ queryKey: [...peopleKeys.families, 'detail', id], queryFn: async () => (await api.get<Family>(`/families/${id}`)).data });
+  return useQuery({
+    queryKey: [...peopleKeys.families, 'detail', id],
+    queryFn: async () => (await api.get<Family>(`/families/${id}`)).data,
+    enabled: Boolean(id), // the member drawer is mounted before any member is opened
+  });
 }
 export function useFamilyHistory(id: string) {
   return useQuery({

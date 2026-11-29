@@ -41,6 +41,13 @@ import { ScheduledModulePage } from '@/features/ScheduledModulePage';
 import { ReportPage } from '@/features/reports/ReportPage';
 import { ReportsPage } from '@/features/reports/ReportsPage';
 import { SearchPage } from '@/features/search/SearchPage';
+import { PortalDonationsPage } from '@/features/portal/PortalDonationsPage';
+import { PortalFamilyPage } from '@/features/portal/PortalFamilyPage';
+import { PortalHomePage } from '@/features/portal/PortalHomePage';
+import { PortalLayout } from '@/features/portal/PortalLayout';
+import { PortalNoticePage, PortalNoticesPage } from '@/features/portal/PortalNoticesPage';
+import { PortalRequestsPage } from '@/features/portal/PortalRequestsPage';
+import { PortalRequestPage, PortalRequestsListPage } from '@/features/portal/staff/PortalRequestsPage';
 import { ApprovalDetailPage } from '@/features/workflow/ApprovalDetailPage';
 import { MyApprovalsPage } from '@/features/workflow/MyApprovalsPage';
 import { SubmittedPage } from '@/features/workflow/SubmittedPage';
@@ -67,6 +74,20 @@ export const routes: RouteObject[] = [
     element: <RequireAuth />,
     children: [
       { element: <AuthLayout />, children: [{ path: '/change-password', element: <ChangePasswordPage /> }] },
+      {
+        // Member portal: family accounts (Family ID login). Staff are sent back to the administration.
+        path: '/portal',
+        element: <PortalLayout />,
+        children: [
+          { index: true, element: <PortalHomePage /> },
+          { path: 'family', element: <PortalFamilyPage /> },
+          { path: 'notices', element: <PortalNoticesPage /> },
+          { path: 'notices/:noticeId', element: <PortalNoticePage /> },
+          { path: 'donations', element: <PortalDonationsPage /> },
+          { path: 'requests', element: <PortalRequestsPage /> },
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
       {
         element: <AdminLayout />,
         children: [
@@ -102,6 +123,8 @@ export const routes: RouteObject[] = [
           { path: '/notices/:noticeId', element: guarded('notice.view', <NoticeDetailPage />) },
           { path: '/notices/:noticeId/edit', element: guarded('notice.update', <NoticeFormPage />) },
           { path: '/search', element: <SearchPage /> },
+          { path: '/portal-requests', element: guarded('family.view', <PortalRequestsListPage />) },
+          { path: '/portal-requests/:requestId', element: guarded('family.view', <PortalRequestPage />) },
           { path: '/reports', element: guarded('report.view', <ReportsPage />) },
           { path: '/reports/:code', element: guarded('report.view', <ReportPage />) },
           { path: '/approvals', element: <MyApprovalsPage /> },

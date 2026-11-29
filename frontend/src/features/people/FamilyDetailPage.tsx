@@ -38,6 +38,7 @@ import { FamilyDialogs, type FamilyAction } from './FamilyDialogs';
 import { useLabels } from './labels';
 import { MemberDialog } from './MemberDialog';
 import { MemberDrawer } from './MemberDrawer';
+import { PortalAccountCard } from '@/features/portal/staff/PortalAccountCard';
 
 function Field({ label, value }: { label: string; value?: string | null }) {
   if (!value) return null;
@@ -170,6 +171,7 @@ export function FamilyDetailPage() {
               <Field label={t('people.remarks')} value={f.remarks} />
             </CardContent>
           </Card>
+          <PortalAccountCard familyId={f.id} familyName={f.family_name} />
           <Card>
             <CardHeader title={t('people.history')} />
             <List dense>
